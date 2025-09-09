@@ -2,13 +2,15 @@
 - [Home](home)
 
 APIs
-
 - [Customer](customer)
 - [Custody](custody)
+  - [Entities](custody-entity-model)
+  - [Transaction types](custody-transaction-types)
+  - [Instrument types](custody-instrument-types)
+  - [Use cases](custody-cases)
 - [Trading](trading)
 
 API specific Information
-
 - [Introduction](introduction)
 - [Code generation](codegen)
 
