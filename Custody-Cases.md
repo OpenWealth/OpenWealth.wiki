@@ -1,8 +1,8 @@
-**Introduction**
+## Introduction
 
 Business events in the lifecycle of the financial instruments and implementation guide
 
-**Generic security related business events**
+## Generic security related business events
 
 - Buy / Sell
 
