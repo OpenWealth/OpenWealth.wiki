@@ -1,0 +1,15 @@
+<img width="961" height="240" alt="openwealth" src="https://github.com/user-attachments/assets/ce12b6b3-6670-49cf-963c-8b3816d4f0b4" />
+
+Welcome to the OpenWealth GitHub wiki, the documentation hub for the OpenWealth API standards and related specifications. We are building a secure, interoperable, and open standard for wealth management APIs, enabling seamless integration between banks, portfolio managers, fintechs, and clients.
+
+This is where the OpenWealth community collaborates on 3 APIs:
+
+- Customer API - focus on customer life cycle managment, such as onboarding a new client, providing KYC information to the bank etc.
+- Custody API - focus on securities accounting including post-trade transaction data and position valuation
+- Trading API - focus on order placement and related processes for authorized accounts
+
+This Wiki is split down into detailed documentation of each of the APIs - including use cases, underlying entity model, samples etc. - but also a guide for implementors and consumers of these APIs - good practices, code generation and shared knowledge.
+
+A practical example on how to use these APIs would be the following user journey:
+
+An EAM (external asset manager) would connect his PMS (portfolio managment system), where he would manage his customer data (CRM) as well as the portfolios associated to the particular customer. Through the PMS hw would use the 'Customer API' to open a new client at his custodian of choice, provide KYC data and trigger the account opening for a new safekeeping account. After a successful opening and the initial fund flows into the account, the PMS would use the 'Custody API' to fetch data related to the available funds in the newly created account. Through the 'Trading API' the PMS would send investment decisions by the EAM to the bank (i.e. purchase of stock etc.). After a successful execution, the details of the trade - bookings, fees, taxes etc. - again would be available through the 'Custody API'.
