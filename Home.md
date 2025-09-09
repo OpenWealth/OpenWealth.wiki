@@ -5,9 +5,9 @@ Welcome to the OpenWealth GitHub wiki, the documentation hub for the OpenWealth 
 
 This is where the OpenWealth community collaborates on 3 APIs:
 
-- Customer API - focus on customer life cycle managment, such as onboarding a new client, providing KYC information to the bank etc.
-- Custody API - focus on securities accounting including post-trade transaction data and position valuation
-- Trading API - focus on order placement and related processes for authorized accounts
+- [Customer API](customer) - focus on customer life cycle managment, such as onboarding a new client, providing KYC information to the bank etc.
+- [Custody API](custody) - focus on securities accounting including post-trade transaction data and position valuation
+- [Trading API](trading) - focus on order placement and related processes for authorized accounts
 
 This Wiki is split down into detailed documentation of each of the APIs - including use cases, underlying entity model, samples etc. - but also a guide for implementors and consumers of these APIs - good practices, code generation and shared knowledge.
 
