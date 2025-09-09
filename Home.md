@@ -1,4 +1,4 @@
-<img width="961" height="240" alt="openwealth" src="https://github.com/user-attachments/assets/ce12b6b3-6670-49cf-963c-8b3816d4f0b4" />
+<img width="480" height="120" alt="openwealth" src="https://github.com/user-attachments/assets/ce12b6b3-6670-49cf-963c-8b3816d4f0b4" />
 
 
 Welcome to the OpenWealth GitHub wiki, the documentation hub for the OpenWealth API standards and related specifications. We are building a secure, interoperable, and open standard for wealth management APIs, enabling seamless integration between banks, portfolio managers, fintechs, and clients.
