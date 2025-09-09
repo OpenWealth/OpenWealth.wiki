@@ -12,7 +12,7 @@ APIs
 
 API specific Information
 - [Introduction](introduction)
-- [Code generation](codegen)
+- [Code generation](code-generation)
 
 **Implementation Guidelines**
 - [Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
