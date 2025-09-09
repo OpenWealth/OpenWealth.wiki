@@ -1,5 +1,6 @@
 <img width="480" height="120" alt="openwealth" src="https://github.com/user-attachments/assets/ce12b6b3-6670-49cf-963c-8b3816d4f0b4" />
 
+# Introduction
 
 Welcome to the OpenWealth GitHub wiki, the documentation hub for the OpenWealth API standards and related specifications. We are building a secure, interoperable, and open standard for wealth management APIs, enabling seamless integration between banks, portfolio managers, fintechs, and clients.
 
@@ -10,6 +11,12 @@ This is where the OpenWealth community collaborates on 3 APIs:
 - [Trading API](trading) - focus on order placement and related processes for authorized accounts
 
 This Wiki is split down into detailed documentation of each of the APIs - including use cases, underlying entity model, samples etc. - but also a guide for implementors and consumers of these APIs - good practices, code generation and shared knowledge.
+
+# Getting Started
+
+TBD
+
+# User Journey
 
 A practical example on how to use these APIs would be the following user journey:
 
