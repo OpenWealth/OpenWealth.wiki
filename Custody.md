@@ -1,4 +1,4 @@
-# OpenWealth Custody API
+# Custody API
 
 This API is part of the OpenWealth APIs for the connectivity between custody banks and WealthTechs (e.g. Portfolio Management Systems). This API allows the user to receive data from custody banks regarding accounts and positions. The API is designed to be used for either update end of day data batches or single near-realtime account/position information. Furthermore, this API allows the user to receive data from custody banks regarding transactions. In the version 3.0 only transactions which include effective cash or securities movements are in scope and corporate actions without any cash impact are delivered only on a informative basis.
 
@@ -37,14 +37,14 @@ The main business objects in this API are
 
 How OpenWealth understands these entities and what the relationship between them is, is described in detail here:
 
-[Business objects and data entities](Custody/EntityModel)
+[Business objects and data entities](custody-entity-model)
 
 ## Enumeration and types
 
 The two main discriminators to categorize (bankable) wealth and associated business events that cause change in wealth or the underlying risk are:
 
-- [Financial Instrument Types](Custody/TypesAndCases)
-- [Transaction Types](Custody/TypesAndCases)
+- [Financial Instrument Types](custody-types-and-cases)
+- [Transaction Types](custody-types-and-cases)
 
 The financial instrument type characterizes a monetary contract, which confers a right or claim against some counterparty in the form of a payment, equity ownership or revenue, debt (bonds, loans, deposit accounts), currency (forex), or derivatives (futures, forwards, options, and swaps).
 
@@ -52,7 +52,7 @@ The transaction types categorize business events (Geschäftsvorfälle). A busine
 
 Detailed descriptions of all currently supported instrument types and transaction types including implementation guides and references to sample data can be found here:
 
-[Types and implementation guidlines](Custody/TypesAndCases)
+[Types and implementation guidlines](custody-types-and-cases)
 
 ## Use cases and examples
 
