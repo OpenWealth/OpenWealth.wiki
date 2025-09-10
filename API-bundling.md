@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 The split down of an extensive API specification into components (in the form of files) is powerful tool for life cycle management, traceability and re-usability of the specification.
 REDOCLY provides a powerful open source CLI tool for building, validating and documentation creation of APIs from split down components.
