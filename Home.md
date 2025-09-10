@@ -10,7 +10,7 @@ This is where the OpenWealth community collaborates on 3 APIs:
 - [Custody API](custody) - focus on securities accounting including post-trade transaction data and position valuation
 - [Trading API](trading) - focus on order placement and related processes for authorized accounts
 
-This Wiki is split down into detailed documentation of each of the APIs - including use cases, underlying entity model, samples etc. - but also a guide for implementors and consumers of these APIs - good practices, code generation and shared knowledge.
+This Wiki is split down into detailed documentation of each of the APIs, including use cases, underlying entity model, samples etc. It also contains a guide for implementors and consumers of these APIs: guidelines, good practices, examples, code generation and shared knowledge.
 
 # Getting Started
 
