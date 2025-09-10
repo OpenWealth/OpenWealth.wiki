@@ -1,4 +1,6 @@
-<img width="480" height="120" alt="openwealth" src="https://github.com/user-attachments/assets/ce12b6b3-6670-49cf-963c-8b3816d4f0b4" />
+
+![openwealthLogo_wide](https://github.com/user-attachments/assets/637bb9ab-2aa2-4a9b-ab1f-2c58f3031717)
+
 
 # Introduction
 
