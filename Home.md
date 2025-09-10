@@ -16,9 +16,19 @@ This Wiki is split down into detailed documentation of each of the APIs, includi
 
 # Getting Started
 
-TBD
+There are many ways to work with an OpenAPI specification (OAS). The OPENAPI Initiative provides a great tutorial on how to read and understand a specification file:
 
-# User Journey
+[OpenAPI Initiative tutorial](https://learn.openapis.org/)
+
+There are a number of tools that help visualize the content of an API. A frequently used UI and editor is provided by Swagger:
+
+[Swagger Editor](https://editor-next.swagger.io/)
+
+More details on how to work with the our APIs you find in our wiki on this page:
+
+[Getting started](getting-started)
+
+# An exemplary user journey connecting all OpenWealth APIs
 
 A practical example on how to use these APIs would be the following user journey:
 
