@@ -1,6 +1,7 @@
 **Wiki**
 - [Home](home)
 - [Getting started](getting-started)
+- [Repository structure](repository-structure)
 - [Code generation](code-generation)
 
 APIs
