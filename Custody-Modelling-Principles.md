@@ -1,6 +1,11 @@
 # Introduction
 
-In addition to specifying the the OpenWealth interface in a machine readable format (i.e. OpenApi spec), OpenWealth strives for a common understanding of business events. OpenWealth considers the common modelling of business events as important as the structural specification for an essential gain of imperoperability and reduction of implementation costs.
+The strengths of an OpenAPI specification lies in the definition of manner of interaction of two interacting parties, in particular the definition of a set of URLs and associated parameters for the communication as well as the structural definition of the data contract - schema and semantics, such as enumerations and terminologies.
+Ensuring consistency of the content however is hard to achieve by the the OpenAPI definition.
+In order to achieve a maximal data quality and straight through process rate between the participant, we try to define a set of principles that encourages participants to increase data quality and common understanding of financial instruments, business events and their models.
+
+In addition to specifying the the OpenWealth interface in a machine readable format (i.e. OpenApi spec), OpenWealth strives for a common understanding of business events. OpenWealth considers the common modelling of business events as important as the structural specification for an essential gain of interoperability and reduction of implementation costs.
+
 For this purpose a number of guidelines and principles have been elaborated:
 
 ## Positions
