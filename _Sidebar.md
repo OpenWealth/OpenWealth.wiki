@@ -1,11 +1,13 @@
 **Wiki**
 - [Home](home)
+- [Getting started](getting-started)
 - [Code generation](code-generation)
 
 APIs
 - [Customer](customer)
 - [Custody](custody)
   - [Entities](custody-entity-model)
+  - [Modelling principles](custody-modelling-principles)
   - [Transaction types](custody-transaction-types)
   - [Instrument types](custody-instrument-types)
   - [Use cases](custody-cases)
