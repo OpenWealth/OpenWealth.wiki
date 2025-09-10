@@ -3,6 +3,7 @@
 - [Getting started](getting-started)
 - [Repository structure](repository-structure)
 - [Code generation](code-generation)
+- [API bundling](api-bundling)
 
 APIs
 - [Customer](customer)
