@@ -15,6 +15,9 @@ APIs
   - [Instrument types](custody-instrument-types)
   - [Use cases](custody-cases)
 - [Trading](trading)
+  - [Entities](trading-entity-model)
+  - [Enumerations](trading-enumerations)
+  - [Order States](trading-order-states)
 
 **Specification Guidelines**
 - [Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
