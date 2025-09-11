@@ -9,6 +9,16 @@ Business events in the lifecycle of the financial instruments and implementation
 Purchase/Sale of a secuity
 The movements typically consisting of an entry of type=asset and the nominal quantity of the purchased/sold security, a gross cash movement (type=cash), an accrued interest movement (for fixed income instruments) and possible fee/tax movements.
 
+Examples:
+
+- [001-bond-buy.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/001-bond-buy.json)
+- [002-equity-buy.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/002-equity-buy.json)
+- [002-equity-buy-with-fx.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/002-equity-buy-with-fx.json)
+- [003-fund-buy.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/003-fund-buy.json)
+- [006-option-put-buy-with-fx.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/006-option-put-buy-with-fx.json)
+- [010-fx-option-buy.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/010-fx-option-buy.json)
+
+
 - Receive Free Of Payment / Delivery Free Of Payment
 
 Receive/Delivery free of payment is a settlement method for a securities transaction in which the delivery or reception of the securities is not linked to a corresponding transfer of funds.
@@ -25,11 +35,11 @@ This section consists of all transaction types that result in cash movements onl
 
 - Inflow Cash
 
-Example: [000-cash-inflow.json](../Samples/Transactions/000-cash-inflow.json)
+Example: [000-cash-inflow.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/000-cash-inflow.json)
 
 - FX Spot
 
-Example: [000-fx-spot.json](../Samples/Transactions/000-fx-spot.json)
+Example: [000-fx-spot.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/000-fx-spot.json)
 
 ## 1 - Bond
 
@@ -38,10 +48,14 @@ Example: [000-fx-spot.json](../Samples/Transactions/000-fx-spot.json)
 The coupon payment of a bond is the periodic payout of the accrued interest.
 The movements will at least contain a gross cash movement (type=cash), possibly also fees/taxes. Triggering instrument must be set.
 
+Example: [buy.json]()
+
 - Redemption / Redemption Prior
 
 The business event when the mutual fund share or money invested in a fixed-income security (bond) is returned on or before its maturity date.
 The movements contain at least the closing of the bond position and the repayment of cash.
+
+Example: [buy.json]()
 
 - Redemption Partial
 
@@ -64,6 +78,8 @@ The movements typically contain just a single entry of the credited securities. 
 
 Distribution of cash to shareholders, in proportion to their equity holding. Ordinary dividends are recurring and regular. Shareholder must take cash and may be offered a choice of currency.
 The movements usually consist of a gross cash entry (type=cash) and a withholding or reclaimable tax entry. Triggering instrument must be set.
+
+Example: [buy.json]()
 
 - Dividend Choice
 
@@ -119,15 +135,21 @@ The movements may consist of a debit of the old held quantity and a credit of th
 Subscription refers to the process of investors signing up and committing to invest in a financial instrument, before the actual closing of the purchase.
 The movements derscribing this event typically consist of a security credit of the nominal value at price 1 in the given currency, a cash debit of the committed value and possible fees and taxe. The security is typically identified as a 'dummy' paper with a proprietary identifier. The 'prepayment substitution' (see below) will exchange the dummy paper into real fund shares. Triggering instrument must be set.
 
+Example: [buy.json]()
+
 - Prepayment Substitution
 
 This transaction type will be sent when the fund prepayment (subscription) has been converted into fund shares.
 The movements consists of the debit of the prepayment 'dummy paper', the credit of the fund shares (often up to 3 decimal places), and possible cash credit or debit fractions. Triggering instrument must be set.
 
+Example: [buy.json]()
+
 - Accumulation
 
 Funds related event in which the income (for example accumulation units) that accrues during an accounting period is retained within the fund instead of being paid away to investors. The retained income is nonetheless deemed to have been distributed to investors for tax purposes.
 The movements typically consist of a gross cash credit (type=cash), a debit withholding or reclaimable tax and a reinvested amount. This results in a net zero posting amount - no actual movement on the account occurs. Triggering instrument must be set.
+
+Example: [buy.json]()
 
 ## 4 - Index
 
@@ -154,13 +176,13 @@ A currency forward is a binding contract in the foreign exchange market that loc
 At the opening of the contract the amount of currency bought or sold, the rate at which will be exchanged and the future date for settlement are defined.  Note that if the accounts for settlement of the two currencies are already available including the value date of the cash settlements this may already be added to the transaction.
 In terms of movements this results in the contract move with quantity=1 and possibly the two cash moves (each of the currencies). The triggering instrument - the contract asset - should be set.
 
-Example: [008-fx-forward-open-contract.json](../Samples/Transactions/008-fx-forward-open-contract.json)
+Example: [008-fx-forward-open-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/008-fx-forward-open-contract.json)
 
 - Close Contract
 
 The closing of the contract typically consists of a single movement entry with quantity=-1 and possibly - if not already added in the contract opening transaction - two cash movements for each currency and account respectively. This would be the preferred implementation. The triggering instrument - the contract asset - should be set.
 
-Example: [008-fx-forward-close-contract.json](../Samples/Transactions/008-fx-forward-close-contract.json)
+Example: [008-fx-forward-close-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/008-fx-forward-close-contract.json)
 
 Comments and alternatives:
 
@@ -176,13 +198,13 @@ Historically a foreign currency swap is an agreement between two foreign parties
 At the opening of the contract the amount of currency bought or sold at the near leg (often the spot fx) as well as the rate at wich will be exchanged and the future date are defined.
 In terms of movements this results in the contract move with quantity=1 and the two cash moves (each of the currencies) - the near leg (or spot fx). The triggering instrument - the contract asset - should be set. 
 
-Example: [009-fx-swap-open-contract.json](../Samples/Transactions/009-fx-swap-open-contract.json)
+Example: [009-fx-swap-open-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/009-fx-swap-open-contract.json)
 
 - Close Contract
 
 The closing of the contract typically consists of a single movement entry with quantity=-1 and two cash movements for each currency and account respectively. The triggering instrument - the contract asset - should be set.
 
-Example: [009-fx-swap-close-contract.json](../Samples/Transactions/009-fx-swap-close-contract.json)
+Example: [009-fx-swap-close-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/009-fx-swap-close-contract.json)
 
 Comments and alternatives:
 
@@ -195,17 +217,29 @@ If the net profit and loss of the contract will immediately be credited or debit
 
 - Open Contract
 
+Example: [011-callable-deposit-open.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/011-callable-deposit-open.json)
+
 - Increase / Decrease Principal
+
+Example: [011-callable-deposit-decrease-principle.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/011-callable-deposit-decrease-principle.json)
 
 - Interest And Amortization
 
+Example: [011-callable-deposit-interest-payment.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/011-callable-deposit-interest-payment.json)
+
 - Close Contract
+
+Example: [011-callable-deposit-close.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/011-callable-deposit-close.json)
 
 ## 12 - Fixed Loans and Deposits
 
 - Open Contract
 
+Example: [012-fixed-deposit-open-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/012-fixed-deposit-open-contract.json)
+
 - Close Contract
+
+Example: [012-fixed-deposit-close-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/012-fixed-deposit-close-contract.json)
 
 ## 13 - Interest Rate Swap
 
@@ -213,38 +247,40 @@ If the net profit and loss of the contract will immediately be credited or debit
 
 The transaction instance of the opening of the contract should contain only one movement with quantity = 1 of the InterestRateSwap instrument. Make sure to set the properties on the contract instrument properly (principal, both interests, maturity etc)
 
-Example: [013-interest-rate-swap-open-contract.json](../Samples/Transactions/013-interest-rate-swap-open-contract.json)
+Example: [013-interest-rate-swap-open-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/013-interest-rate-swap-open-contract.json)
 
 - Interest payment
 
 The payment typically occurs periodically and the net amount consist of the difference between the two accumulated interests based on the swapped rates.
 The implementation of the transaction consists of at least the two cash movements (each legs accrued interest)
 
-Example: [013-interest-rate-swap-interest-payment.json](../Samples/Transactions/013-interest-rate-swap-interest-payment.json)
+Example: [013-interest-rate-swap-interest-payment.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/013-interest-rate-swap-interest-payment.json)
 
 - Additional payment
 
 The payment may occur during the lifetime of the contract is undertstood as a premium or fee payment of some sort for the contract.
 
-Example: [013-interest-rate-swap-additional-payment.json](../Samples/Transactions/013-interest-rate-swap-additional-payment.json)
+Example: [013-interest-rate-swap-additional-payment.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/013-interest-rate-swap-additional-payment.json)
 
 - Close contract
 
 The transaction instance of the closing of the contract should contain at least one movement with quantity = -1 of the InterestRateSwap instrument. Additionally the interests of both legs and possible fees may also be contained in the transaction as separate movements
 
-Example: [013-interest-rate-swap-close-contract.json](../Samples/Transactions/013-interest-rate-swap-close-contract.json)
+Example: [013-interest-rate-swap-close-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/013-interest-rate-swap-close-contract.json)
 
 - Unwind
 
 The business event of an unwind typically includes all necessary movements in order the close the contract before maturity, this may include closing of contract, interests, fees, additional payments etc.
 
-Example: [013-interest-rate-swap-unwind.json](../Samples/Transactions/013-interest-rate-swap-unwind.json)
+Example: [013-interest-rate-swap-unwind.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/013-interest-rate-swap-unwind.json)
 
 ## 14 - Total Return Swap
 
 - Open contract
 
 The transaction instance of the opening of the contract should contain at minimal one movement with quantity = 1 of of the TotalReturnSwap instrument. Make sure to set the properties on the contract instrument properly (principal, interest rate, underlying instrument and maturity)
+
+Example: [014-total-return-swap-open-contract.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/014-total-return-swap-open-contract.json)
 
 - Reset payment
 
@@ -266,7 +302,11 @@ The business event of an unwind typically includes all necessary movements in or
 
 - Open Contract
 
+Example: [015-credit-open.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/015-credit-open.json)
+
 - Amortization And Interest Payment
+
+Example: [015-credit-amortisation-and-interest-payment.json]https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/015-credit-amortisation-and-interest-payment.json)
 
 - Interest Payment
 
