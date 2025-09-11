@@ -1,6 +1,7 @@
 **Wiki**
 - [Home](home)
 - [Getting started](getting-started)
+- [Versioning](versioning)
 - [Repository structure](repository-structure)
 - [Code generation](code-generation)
 - [API bundling](api-bundling)
