@@ -5,7 +5,7 @@ In the following we will describe the essential data objects, their relations an
 - [Customer](#customer)
 - [Account](#account)
 - [Financial Instrument](#financial-Instrument)
-- [Order, Allocation and Legs](#order-and-legs)
+- [Order, Allocation and Legs](#order-allocation-and-legs)
 - [Quote](#quote-and-legs)
 
 
@@ -33,7 +33,7 @@ In the context of OpenWealth the identification of the financial instrument is m
 
 Note that from the version 3 of the API the tradable instrument universe has been extended to also support foreign exchange, fx forwards & swaps, ETDs (exchange traded derivatives), digital assets (crypto currencies) and to some extent trading strategies (such as algo trades and structured products). Therefore additional properties have been introduced to fully specify and identify these instruments.
 
-## Order Allocation and Legs
+## Order, Allocation and Legs
 
 **Order**
 
