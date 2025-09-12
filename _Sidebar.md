@@ -18,6 +18,7 @@ APIs
   - [Entities](trading-entity-model)
   - [Enumerations](trading-enumerations)
   - [Order States](trading-order-states)
+  - [FIX mappings](trading-fix-mappings)
 
 **Specification Guidelines**
 - [Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
