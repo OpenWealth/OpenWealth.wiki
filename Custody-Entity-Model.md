@@ -72,14 +72,16 @@ OpenWealth requires a unique identification of the position. However it is up to
 erDiagram
     Account ||--|{ Position : contains
     Account {
-        string accountIdentification
-        string accountType
-        string accountReferenceCurrency
+        string id
+        string type
+        string number
+        string iban
+        string referenceCurrency
         object portfolioInformation
     }
     Position }|--|| FinancialInstrument : references
     Position {
-        string positionId
+        string id
         object quantity
         string currency
         object financialInstrument
@@ -89,14 +91,14 @@ erDiagram
         object valuation
     }
     FinancialInstrument {
-        string financialInstrumentIdentification
-        string financialInstrumentName
-        string financialInstrumentType
+        string name
+        string type
+        object[] identificationList
     }
     Portfolio ||--|{ Account : contains
     Portfolio {
-        string portfolioIdentification
-        string portfolioReferenceCurrency
+        string identification
+        string referenceCurrency
     }
 ```
 
@@ -112,29 +114,34 @@ erDiagram
     Transaction {
         string transactionId "The banks unique identification"
         string customerId
-        bool reversalIndicator
-        string transactionType
-        string transactionSubtype
+        string type
         date transactionDate
+        bool reversalIndicator
+        bool endOfDayIndicator
+        string reference
         object[] movementList
+        object triggeringFinancialInstrument
     }
     Movement }|--|| Account : references
     Movement {
-        string movementType
+        string type
         object quantity
         object account
         object financialInstrument
+        object price
     }
     Account {
-        string accountIdentification
-        string accountType
+        string id
+        string type
+        string number
+        string iban
         string referenceCurrency
     }
-    Movement }|--o| FinancialInstrument : references
+    Movement }|--|| FinancialInstrument : references
     FinancialInstrument {
-        string financialInstrumentType      
+        string type      
         string name
-        string identification
+        object[] identificationList
     }
     Portfolio ||--|{ Account : contains
     Portfolio {
