@@ -9,7 +9,7 @@
     - [Pipelines](pipelines)
   - [Code of conduct](code-of-conduct)
 - [Versioning](versioning)
-  - [Release-management](release-management)
+  - [Release management](release-management)
 
 APIs
 - [Customer](customer)
