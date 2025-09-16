@@ -126,7 +126,7 @@ The movements may consist of a credit of the newly created security. Triggering 
 - **Stock Split**
 
 Increase in a corporation's number of outstanding equities without any change in the shareholder's equity or the aggregate market value at the time of the split. Equity price and nominal value are reduced accordingly.
-The movements may consist of a debit of the old held quantity and a credit of the multiple of the old quantity. Triggering instrument must be set. Enusre the prices respect before and after situation.
+The movements may consist of a debit of the old held quantity and a credit of the multiple of the old quantity. Triggering instrument must be set. Ensure the prices respect before and after situation.
 
 ## 3 - Fund
 
@@ -306,7 +306,7 @@ Example: [015-credit-open.json](https://github.com/OpenWealth/OpenWealth/blob/ma
 
 - **Amortization And Interest Payment**
 
-Example: [015-credit-amortisation-and-interest-payment.json]https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/015-credit-amortisation-and-interest-payment.json)
+Example: [015-credit-amortisation-and-interest-payment.json](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/Transactions/015-credit-amortisation-and-interest-payment.json)
 
 - **Interest Payment**
 
