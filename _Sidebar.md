@@ -4,6 +4,7 @@
 - [Versioning](versioning)
 - [Repository structure](repository-structure)
 - [Code generation](code-generation)
+  - [Polymorphism](polymorphism)
 - [API bundling](api-bundling)
 
 APIs
