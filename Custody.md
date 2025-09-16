@@ -14,7 +14,7 @@ The documentation covers these topics:
 As a first step OpenWealth has decided to support the exchange of data out of the view of an external asset manager (EAM) or alike in the sense of enhancing the ways the EAMs technology provider (i.e. Portfolio Management Solutions) query data. The custody services API provides a set of read only services for portfolio, account, position and transaction information. An EAM is typically authorized on a set of customers of a custodian bank with a power of attorney on a subset of accounts (safekeeping & cash accounts).
 The technology provider will access the APIs with the EAM access token and first retrieve a list of authorized clients containing the authorized accounts. In the next step position statements can be queried either by customer or by account and transaction statements are available by customer, account or position.
 
-### Which operations and business objects are covered by the API?
+**Operations and business objects covered by the API**
 
 The API defines endpoints to retrieve information about the following business objects:
 
