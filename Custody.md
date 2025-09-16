@@ -37,7 +37,7 @@ The main business objects in this API are
 
 How OpenWealth understands these entities and what the relationship between them is, is described in detail here:
 
-[Business objects and data entities](custody-entity-model)
+[Business objects and data entities](custody-data-model)
 
 ## Enumeration and types
 
@@ -52,7 +52,7 @@ The transaction types categorize business events (Geschäftsvorfälle). A busine
 
 Detailed descriptions of all currently supported instrument types and transaction types including implementation guides and references to sample data can be found here:
 
-[Types and implementation guidlines](custody-types-and-cases)
+[Types and implementation guidelines](custody-types-and-cases)
 
 ## Use cases and examples
 
