@@ -1,11 +1,15 @@
 **Wiki**
 - [Home](home)
 - [Getting started](getting-started)
+  - [Repository structure](repository-structure)
+- [Contribution](contribution)
+  - [Request changes](request-changes)
+  - [Submit changes](submit-changes)
+    - [API bundling](api-bundling)
+    - [Pipelines](pipelines)
+  - [Code of conduct](code-of-conduct)
 - [Versioning](versioning)
-- [Repository structure](repository-structure)
-- [Code generation](code-generation)
-  - [Polymorphism](polymorphism)
-- [API bundling](api-bundling)
+  - [Release-management](release-management)
 
 APIs
 - [Customer](customer)
@@ -20,6 +24,10 @@ APIs
   - [Enumerations](trading-enumerations)
   - [Order States](trading-order-states)
   - [FIX mappings](trading-fix-mappings)
+
+Implementation help
+- [Code generation](code-generation)
+  - [Polymorphism](polymorphism)
 
 **Specification Guidelines**
 - [SFTI - Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
