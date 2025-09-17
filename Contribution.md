@@ -6,7 +6,7 @@ In this chapter our preferred way of raising issues/questions, proposing changes
 - [Ask questions](#ask-questions)
 - [Raise issues](#raise-issues)
 - [Propose changes](#propose-changes)
-- [Code of conduct]()
+- [Code of conduct](https://github.com/OpenWealth/OpenWealth?tab=coc-ov-file#readme)
 
 ## Ask questions
 
