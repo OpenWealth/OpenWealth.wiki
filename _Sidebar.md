@@ -12,14 +12,14 @@
 APIs
 - [Customer](customer)
 - [Custody](custody)
-  - [Data Model](custody-data-model)
+  - [Data model](custody-data-model)
   - [Modelling principles](custody-modelling-principles)
   - [Enumerations](custody-enumerations)
     - [Transaction types](custody-transaction-types)
     - [Instrument types](custody-instrument-types)
   - [Use cases](custody-cases)
 - [Trading](trading)
-  - [Data Model](trading-data-model)
+  - [Data model](trading-data-model)
   - [Enumerations](trading-enumerations)
     - [Order States](trading-order-states)
 
