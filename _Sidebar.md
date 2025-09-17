@@ -4,11 +4,8 @@
 - [Repository](repository)
   - [Structure](repository-structure)
   - [Pipelines](pipelines)
+  - [API bundling](api-bundling)
 - [Contribution](contribution)
-  - [Request changes](request-changes)
-  - [Submit changes](submit-changes)
-    - [API bundling](api-bundling)
-  - [Code of conduct](code-of-conduct)
 - [Versioning](versioning)
   - [Release management](release-management)
 
