@@ -6,6 +6,7 @@ In this chapter our preferred way of raising issues/questions, proposing changes
 - [Ask questions](#ask-questions)
 - [Raise issues](#raise-issues)
 - [Propose changes](#propose-changes)
+- [Code of conduct]()
 
 ## Ask questions
 
@@ -52,7 +53,11 @@ https://docs.github.com/en/get-started/quickstart/github-flow
 
 Open Wealth respects the guidelines published by SFTI:
 
-https://github.com/swissfintechinnovations/.github/wiki/API-Responses-and-HTTP-Response-Codes 
+**Specification Guidelines**
+- [SFTI - Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
+- [SFTI - Naming Conventions](https://github.com/swissfintechinnovations/.github/wiki/Naming-Conventions)
+- [SFTI - API Responses and HTTP Response Codes](https://github.com/swissfintechinnovations/.github/wiki/API-Responses-and-HTTP-Response-Codes)
+- [SFTI - API Versioning](https://github.com/swissfintechinnovations/.github/wiki/API-Versioning)
 
 ### Branch and commit naming conventions
 
