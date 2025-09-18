@@ -21,7 +21,7 @@ APIs
   - [Enumerations](trading-enumerations)
     - [Order States](trading-order-states)
 
-Implementation help
+**Implementation help**
 - [Code generation](code-generation)
   - [Polymorphism](polymorphism)
 - [Mappings](mappings)
