@@ -15,8 +15,6 @@ APIs
   - [Data model](custody-data-model)
   - [Modelling principles](custody-modelling-principles)
   - [Enumerations](custody-enumerations)
-    - [Transaction types](custody-transaction-types)
-    - [Instrument types](custody-instrument-types)
   - [Use cases](custody-cases)
 - [Trading](trading)
   - [Data model](trading-data-model)
