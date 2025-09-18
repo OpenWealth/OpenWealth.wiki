@@ -19,9 +19,7 @@ For clarification of content we group the transaction types by business event gr
 | OtherOTC | Over-The-Counter contracts other than FX and borrowing and lending related |
 | PreciousMetal | Transactions related to precious metal |
 
-## Enumerations
-
-**Transaction type enumeration:**
+## Transaction types
 
 | Enum | Description | Business event group | Possible contained movement types |
 | --- | --- | --- | --- |
