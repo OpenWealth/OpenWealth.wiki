@@ -16,9 +16,9 @@ TBD
 
 You find the latest version of the API here:
 
-- [Customer API](https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/customerManagementAPI.yaml)
-- [Custody API](https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/custodyAPI.yaml)
-- [Trading API](https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/tradingAPI.yaml)
+- <a href="https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/customerManagementAPI.yaml" target="_blank">Customer API</a>
+- <a href="https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/custodyAPI.yamll" target="_blank">Custody API</a>
+- <a href="https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/tradingAPI.yaml" target="_blank">Trading API</a>
 
 You can very easily browse the contained API endpoints (urls) and the associated payload schemes in the UI
 
