@@ -1,18 +1,18 @@
 ## Introduction
 
-The transaction types categorize business events (Geschäftsvorfälle). A business event typically results in one or multiple movements - changes of holdings of a position. The transaction type determines restrictions on its content resulting in guidelines for the implementation of the data object (technical structure, mandatory and optional fields, consistency checks). A dividend payment for example typically consists of a triggering instrument, a gross movement (amount) of cash and a withholding or reclaimable tax movement. The typing of these partial movements is described by the movement type enumerator.
+The transaction types categorize business events (Geschäftsvorfälle). A business event typically results in one or multiple movements - changes of holdings of a position. The transaction type determines restrictions on its content resulting in guidelines for the implementation of the data object (technical structure, mandatory and optional fields, consistency checks). A dividend payment for example consists of a triggering instrument, a gross movement (amount) of cash and a withholding or reclaimable tax movement. The typing of these partial movements is described by the movement type enumerator.
 
-The transaction type should be used to determine the business event type in the sense that it describes an event such a purchase, a dividend payment etc., which results in changes of wealth holding. The changes in holding quantity of certain instruments are called movements, such as security moves or cash moves. If a resulting cash move consists of multiple amounts such as taxes, fees and gross amounts, each of these will be listed as separate movement. In this case the type of movement determines the type of change in more detail than the transaction type associated to the transaction containing the movement. The default types for cash movements - 'cash' - and security and contract movements - 'asset' should be used if the transaction type also determines the type of this particular movement.
+The transaction type should be used to determine the business event type in the sense that it describes an event such a purchase, a dividend payment etc. Such an event results in changes of wealth holding. The changes in holding quantity of certain instruments are called movements, such as security moves or cash moves. If a resulting cash move consists of multiple amounts such as taxes, fees and gross amounts, each of these will be listed as separate movement. In this case the type of movement determines the type of change in more detail than the transaction type associated to the transaction containing the movement. The default types for cash movements - 'cash' - and security and contract movements - 'asset' - should be used if the transaction type also determines the type of this particular movement.
 
-For clarification of content we group the transaction types by business event group and capture the possible movement types per transaction type. However these groups are not reflected in the specification, they have an explainatory purpose only.
+For clarification of content we group the transaction types by business event group and capture the possible movement types per transaction type. However these groups are not reflected in the specification, they have an explanatory purpose only.
 
 **Business event groups:**
 
 | Name | Description |
 | --- | --- |
-| CashTransfer | Inflows and Ourflows (external and internal) of cash |
+| CashTransfer | Inflows and Outflows (external and internal) of cash |
 | SecurityTransfer | Inflows and Outlfows (external and internal) of security |
-| SecurityTrade | Exchange trades of securites and securiticed assets |
+| SecurityTrade | Exchange trades of securities and securitized assets |
 | FX | Foreign Exchange related transactions |
 | OtcBorrowingLending | Over-The-Counter borrowing and lending activities |
 | CorporateAction | Events by a company, agreed by the board and authorized by shareholders, that cause material change to the company's securities resulting in movements of cash or securities |
@@ -64,7 +64,7 @@ For clarification of content we group the transaction types by business event gr
 | other | Other transaction type not covered by enum || all movementTypes possible |
 | outflowCash | Outgoing payments related to cash account. This covers for example the payment of bills, account transfers across banks, card payments, cash withdrawals, standing orders across clients/banks, “LSV” | CashTransfer | cash |
 | premium | This corporate event pays shareholders an amount in cash issued from the shares premium reserve. It is similar to a dividend but with different tax implications | CorporateAction | cash, fees, taxes |
-| prepaymentSubstitution | Prepayment substitution - conversion of fundsubscription to real fund shares | CorporateAction | asset, fees, taxes |
+| prepaymentSubstitution | Prepayment substitution - conversion of fund subscription to real fund shares | CorporateAction | asset, fees, taxes |
 | receiveFreeOfPayment | Receive of security free of payment | Security transfer | asset |
 | receiveVsPayment | Receive of security against payment | SecurityTrade | cash, asset, fees, taxes |
 | redemption | The redemption of an entire issue outstanding of securities, for example, bonds, preferred equity, funds, by the issuer or its agent, for example, asset manager, at final maturity. | CorporateAction | cash, asset, fees, taxes |
