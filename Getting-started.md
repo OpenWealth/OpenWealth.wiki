@@ -3,8 +3,8 @@
 In this section we briefly show you how to get started with the OpenWealth APIs:
 
 - [Scope](#the-openwealth-universe) - What do the OpenWealth APIs cover
-- [Read the API spec](#read-the-api-spec) - how to open an API spec in a UI
-- [Use the API spec](#use-the-api-spec)
+- [Read the API spec](#read-the-api-spec) - How to open an API spec in a UI
+- [Use the API spec](#use-the-api-spec) - How to work with the API spec
 - [Contribute](#contribute) - How to ask questions, raise issues and contribute
 - [Sandbox](#sandbox) - How to test and work with the API in a sandbox environment
 
