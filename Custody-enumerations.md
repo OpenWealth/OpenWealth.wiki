@@ -1,6 +1,6 @@
 The main discriminators to categorize (bankable) data objects in the Custody API are:
 
-- [Financial Instrument Types](#financial-instrument-types)
+- [Financial Instrument Types](https://github.com/OpenWealth/OpenWealth/wiki/Custody-Instrument-Types)
 - [Transaction Types](https://github.com/OpenWealth/OpenWealth/wiki/custody-transaction-types)
 - [Movement Types](https://github.com/OpenWealth/OpenWealth/wiki/custody-transaction-types#movement-types)
 
