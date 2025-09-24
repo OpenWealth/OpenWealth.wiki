@@ -59,6 +59,6 @@ Fork the repo and send a Pull-Request!
 We are also happy to welcome you on the team to directly create feature branches on the repo.
 You find more details on the repository and the source files [here](https://github.com/OpenWealth/OpenWealth/wiki/repository).
 
-### Sandbox
+## Sandbox
 
 TBD
