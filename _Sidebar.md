@@ -4,7 +4,6 @@
 - [Repository](repository)
 - [Contribution](contribution)
 - [Versioning](versioning)
-  - [Release management](release-management)
 
 APIs
 - [Customer](customer)
