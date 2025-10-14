@@ -51,7 +51,7 @@ https://docs.github.com/en/get-started/quickstart/github-flow
 
 **_Create a branch for each isolated feature!_**
 
-Open Wealth respects the guidelines published by SFTI:
+OpenWealth respects the guidelines published by SFTI:
 
 **Specification Guidelines**
 - [SFTI - Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
