@@ -12,4 +12,19 @@ With the API you can
 - Track status and execution
 - Subscribe to push events
 
+## Business objects and data entities
+
+The main business objects in this API are
+
+* Customer
+* Account
+* Financial Instrument
+* Order, Allocation and Legs
+* Quote
+
+How OpenWealth understands these entities and what the relationship between them is, is described in detail here:
+
+[Business objects and data entities](trading-data-model)
+
+
 more to follow
