@@ -1,5 +1,3 @@
-# Trading API - Standardised Order & Trade Lifecycle
-
 The **Trading API** (previously *Order Placement API*) is the REST-based API defined by the
 **OpenWealth Association** that enables wealth-management participants - portfolio-management systems,
 robo-advisors, custodians, and brokers - to support the order lifecycle with a standard API.
