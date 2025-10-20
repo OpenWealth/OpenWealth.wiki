@@ -4,6 +4,8 @@ The **Trading API** (previously *Order Placement API*) is the REST-based API def
 **OpenWealth Association** that enables wealth-management participants - portfolio-management systems,
 robo-advisors, custodians, and brokers - to support the order lifecycle with a standard API.
 
+Open the spec in Swagger here: <a href="https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/tradingAPI.yaml" target="_blank">Trading API</a>
+
 With the API you can
 
 - Discover entitled customers and accounts
