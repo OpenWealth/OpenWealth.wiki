@@ -1,5 +1,3 @@
-# Business objects and data entities
-
 In the following we will describe the essential data objects, their relations and their interface representaion. We will highlight conventions an try to enhance a common understanding of these objects.
 
 - [Customer](#customer)
