@@ -53,10 +53,6 @@ The financial instrument type characterizes a monetary contract, which confers a
 
 The transaction types categorize business events (Geschäftsvorfälle). A business event typically results in one or multiple movements - changes of holdings of a position and or changes of properties of the held position.
 
-Detailed descriptions of all currently supported instrument types and transaction types including implementation guides and references to sample data can be found here:
-
-[Types and implementation guidelines](custody-types-and-cases)
-
 ## Use cases and examples
 
 ### A portfolio life cycle
