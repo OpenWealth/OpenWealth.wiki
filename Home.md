@@ -8,9 +8,9 @@ Welcome to the OpenWealth GitHub wiki, the documentation hub for the OpenWealth 
 
 This is where the OpenWealth community collaborates on 3 APIs:
 
-- [Customer API](customer) - focus on customer life cycle managment, such as onboarding a new client, providing KYC information to the bank etc.
-- [Custody API](custody) - focus on securities accounting including post-trade transaction data and position valuation
-- [Trading API](trading) - focus on order placement and related processes for authorized accounts
+- [Customer API](customer-api) - focus on customer life cycle managment, such as onboarding a new client, providing KYC information to the bank etc.
+- [Custody API](custody-api) - focus on securities accounting including post-trade transaction data and position valuation
+- [Trading API](trading-api) - focus on order placement and related processes for authorized accounts
 
 This Wiki is split down into detailed documentation of each of the APIs, including use cases, underlying entity model, samples etc. It also contains a guide for implementors and consumers of these APIs: guidelines, good practices, examples, code generation and shared knowledge.
 
@@ -32,4 +32,4 @@ More details on how to work with the our APIs you find in our wiki on this page:
 
 A practical example on how to use these APIs would be the following user journey:
 
-An EAM (external asset manager) would connect his PMS (portfolio managment system), where he would manage his customer data (CRM) as well as the portfolios associated to the particular customer. Through the PMS he would use the 'Customer API' to open a new client at his custodian of choice, provide KYC data and trigger the account opening for a new safekeeping account. After a successful opening and the initial fund flows into the account, the PMS would use the 'Custody API' to fetch data related to the available funds in the newly created account. Through the 'Trading API' the PMS would send investment decisions by the EAM to the bank (i.e. purchase of stock etc.). After a successful execution, the details of the trade - bookings, fees, taxes etc. - again would be available through the 'Custody API'.
+An EAM (external asset manager) would connect his PMS (portfolio management system), where he would manage his customer data (CRM) as well as the portfolios associated to the particular customer. Through the PMS he would use the 'Customer API' to open a new client at his custodian of choice, provide KYC data and trigger the account opening for a new safekeeping account. After a successful opening and the initial fund flows into the account, the PMS would use the 'Custody API' to fetch data related to the available funds in the newly created account. Through the 'Trading API' the PMS would send investment decisions by the EAM to the bank (i.e. purchase of stock etc.). After a successful execution, the details of the trade - bookings, fees, taxes etc. - again would be available through the 'Custody API'.
