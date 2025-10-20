@@ -6,13 +6,13 @@
 - [Versioning](versioning)
 
 APIs
-- [Customer](customer)
-- [Custody](custody)
+- [Customer](customer-api)
+- [Custody](custody-api)
   - [Data model](custody-data-model)
   - [Modelling principles](custody-modelling-principles)
   - [Enumerations](custody-enumerations)
   - [Use cases](custody-cases)
-- [Trading](trading)
+- [Trading](trading-api)
   - [Data model](trading-data-model)
   - [Enumerations](trading-enumerations)
     - [Order States](trading-order-states)
