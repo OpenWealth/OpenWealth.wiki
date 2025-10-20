@@ -1,9 +1,6 @@
 
 ![openwealthLogo_wide](https://github.com/user-attachments/assets/637bb9ab-2aa2-4a9b-ab1f-2c58f3031717)
 
-
-# Introduction
-
 Welcome to the OpenWealth GitHub wiki, the documentation hub for the OpenWealth API standards and related specifications. We are building a secure, interoperable, and open standard for wealth management APIs, enabling seamless integration between banks, portfolio managers, fintechs, and clients.
 
 This is where the OpenWealth community collaborates on 3 APIs:
