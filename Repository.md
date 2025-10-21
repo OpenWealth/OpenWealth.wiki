@@ -6,7 +6,20 @@
 
 ## Repository Structure
 
-TBD
+All the API specification source files are contained in the `src` folder with a cantained folder for each API and folder `generics` containing files shared among all APIs.
+An API folder contains the root `API.yaml` which references files in folders structured by the redocly convention:
+
+```md
+{name}
+├── API.yaml
+├── paths
+├── components
+│   ├── headers
+│   ├── parameters
+│   ├── schemas
+│   ├── examples
+```
+During the bundling and linting process, executed by a pipeline on PullRequest, for the API in scope (given by tag name) a bundled file `{name}API.yaml` is created and committed to root level of the repository.
 
 ## Pipelines
 
