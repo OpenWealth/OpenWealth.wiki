@@ -1,5 +1,3 @@
-## Introduction
-
 In this section we briefly show you how to get started with the OpenWealth APIs:
 
 - [Scope](#the-openwealth-universe) - What do the OpenWealth APIs cover
