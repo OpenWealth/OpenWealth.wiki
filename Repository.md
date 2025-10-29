@@ -87,7 +87,7 @@ For this purpose the following two workflows/actions are triggered:
 **Lint workflow**
 - Lints the API in scope given by parameters: API name (custody, trading, customer) and a commit SHA using `REDOCLY CLI`
 
-##Releases
+## Releases
 
 Release artifacts are currently created manually by setting a tag on a given commit and using the GitHub built in Release UI.
 The naming convention for the tags are:
