@@ -3,7 +3,7 @@ Table of contents
 - [Repository structure](#repository-structure)
 - [Repository settings](#repository-settings)
 - [API Bundling](#api-bundling)
-- [Pipelines / Workflows](#pipelines-workflows)
+- [Pipelines / Workflows](#pipelines-&-workflows)
 - [Releases](#releases)
 
 ## Repository structure
