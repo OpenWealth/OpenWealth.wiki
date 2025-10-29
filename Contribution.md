@@ -1,5 +1,3 @@
-## Introduction
-
 We would like to encourage the community to collaborate, both by raising issues as well as enabling direct collaboration on code and specs.
 In this chapter our preferred way of raising issues/questions, proposing changes and our code of conduct is described:
 
