@@ -1,10 +1,12 @@
-## Introduction
+Table of contents
 
-- Structure
-- Pipelines
-- Bundling
+- [Repository structure](#repository-structure)
+- [Repository settings](#repository-settings)
+- [API Bundling](#api-bundling)
+- [Pipelines / Workflows](#pipelines-workflows)
+- [Releases](#releases)
 
-## Repository Structure
+## Repository structure
 
 All the API specification source files are contained in the `src` folder with a cantained folder for each API and folder `generics` containing files shared among all APIs.
 An API folder contains the root `API.yaml` which references files in folders structured by the redocly convention:
@@ -21,9 +23,30 @@ An API folder contains the root `API.yaml` which references files in folders str
 ```
 During the bundling and linting process, executed by a pipeline on PullRequest, for the API in scope (given by tag name) a bundled file `{name}API.yaml` is created and committed to root level of the repository.
 
-## Pipelines
+## Repository settings
 
-TBD
+The access rights to the repository are structured in the following manner:
+
+**Teams**
+- Admin -> Can administrate repository need to approve Pull-Requests for merge
+
+**User Roles**
+Role | Permissions
+-- | --
+Read | View code, issues, pull requests
+Triage | Manage issues and pull requests (label, assign, close)
+Write | Push code, manage branches
+Maintain | Manage repository settings, secrets, workflows
+Admin | Full control: delete repo, manage collaborators
+
+**Branch protection**
+
+Only the **main** branch is protected:
+
+- Changes only via pull-request
+- Most recent commit must be reviewd
+- Only admin team can merge
+
 
 ## API bundling
 
@@ -49,3 +72,26 @@ redocly bundle src/custody/API.yaml --ext yaml --output custodyAPI.yaml
 ```
 
 where 'src/custody/API.yaml' is the OAS source file and 'custodyAPI.yaml' denotes the bundled output file in YAML format.
+
+## Pipelines & workflows
+
+If changes to the specification are committed and pushed and a pull-request is opened we use pipelines to create the publishable artifacts (complete specification file) and to validate the changes in line with a set of rules and guidelines in line with the [SFTI guidelines](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs).
+
+For this purpose the following two workflows/actions are triggered:
+
+**Bundle workflow**
+- triggered by PR to main
+- bundles the API in scope, given by the PR tag (custody, trading, customer) and creates a bundled output file using `REDOCLY CLI`
+- triggers the **lint workflow**
+
+**Lint workflow**
+- Lints the API in scope given by parameters: API name (custody, trading, customer) and a commit SHA using `REDOCLY CLI`
+
+##Releases
+
+Release artifacts are currently created manually by setting a tag on a given commit and using the GitHub built in Release UI.
+The naming convention for the tags are:
+
+vX.Y.Z-{apiName}
+
+where X denotes major, Y minor and Z bugfix verion and {apiName} stands for the API in scope: `custody`, `trading`, `customer`
