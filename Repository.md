@@ -92,6 +92,6 @@ For this purpose the following two workflows/actions are triggered:
 Release artifacts are currently created manually by setting a tag on a given commit and using the GitHub built in Release UI.
 The naming convention for the tags are:
 
-vX.Y.Z-{apiName}
+`vX.Y.Z-{apiName}`
 
 where X denotes major, Y minor and Z bugfix verion and {apiName} stands for the API in scope: `custody`, `trading`, `customer`
