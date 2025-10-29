@@ -1,10 +1,17 @@
 We would like to encourage the community to collaborate, both by raising issues as well as enabling direct collaboration on code and specs.
 In this chapter our preferred way of raising issues/questions, proposing changes and our code of conduct is described:
 
+- [Request access](#request-access)
 - [Ask questions](#ask-questions)
 - [Raise issues](#raise-issues)
 - [Propose changes](#propose-changes)
 - [Code of conduct](https://github.com/OpenWealth/OpenWealth?tab=coc-ov-file#readme)
+
+## Request access
+
+If the standard github features of a public repository do not satisfy your collaboration needs please request access via the GitHub UI or reach out to us by mail:
+
+[openwealth@synpulse.com](mailto:openwealth@synpulse.com)
 
 ## Ask questions
 
