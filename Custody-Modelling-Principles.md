@@ -1,5 +1,3 @@
-# Introduction
-
 The strengths of an OpenAPI specification lies in the definition of manner of interaction of two interacting parties, in particular the definition of a set of URLs and associated parameters for the communication as well as the structural definition of the data contract - schema and semantics, such as enumerations and terminologies.
 Ensuring consistency of the content however is hard to achieve by the the OpenAPI definition.
 In order to achieve a maximal data quality and straight through process rate between the participant, we try to define a set of principles that encourages participants to increase data quality and common understanding of financial instruments, business events and their models.
