@@ -1,6 +1,4 @@
-## Introduction
-
-Business events in the lifecycle of the financial instruments and implementation guide
+This is an (incomplete) collection of business events covered by OpenWealth custody API with a description of the business event and link to sample payload/implementation for selected cases. If you have questions, remarks or require new sample requests blease reach out to us - by mail, in the discussion section or open a ticket.
 
 ## Generic security related business events
 
