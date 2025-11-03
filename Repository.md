@@ -81,11 +81,11 @@ For this purpose the following two workflows/actions are triggered:
 
 **Bundle workflow**
 - triggered by PR to main
-- bundles the API in scope, given by the PR tag (`custody`, `trading`, `customer`) and creates a bundled output file using `REDOCLY CLI`
+- bundles the API in scope, given by the PR tag (`custody`, `trading`, `customer`) and creates a bundled output file using `redocly cli`
 - triggers the **lint workflow**
 
 **Lint workflow**
-- Lints the API in scope given by parameters: API name (`custody`, `trading`, `customer`) and a commit SHA using `REDOCLY CLI`
+- Lints the API in scope given by parameters: API name (`custody`, `trading`, `customer`) and a commit SHA using `redocly cli`
 
 ## Releases
 
