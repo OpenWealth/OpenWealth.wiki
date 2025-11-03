@@ -20,7 +20,7 @@ For clarification of content we group the transaction types by business event gr
 ## Transaction types
 
 | Enum | Description | Business event group | Possible contained movement types | Example |
-| --- | --- | --- | --- | --- | |
+| --- | --- | --- | --- | --- |
 | accumulation | Funds related event in which the income (for example accumulation units) that accrues during an accounting period is retained within the fund instead of being paid away to investors. The retained income is nonetheless deemed to have been distributed to investors for tax purposes. | CorporateAction | cash, taxes, reinvestmentAmount| |
 | additionalPayment | Payment that is related to an OTC Contract without changing the principal amount, typically a fee or premium | OtherOTC | cash, premium, fees, taxes | |
 | adjustNotional | Adjustment of the principal or notional value of the underlying asset in a contract | OtherOTC | cash, fees, taxes | |
