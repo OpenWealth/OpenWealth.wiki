@@ -7,6 +7,8 @@
 
 APIs
 - [Customer](customer-api)
+  - [Data model](customer-data-model)
+  - [Use cases](customer-cases)
 - [Custody](custody-api)
   - [Data model](custody-data-model)
   - [Modelling principles](custody-modelling-principles)
