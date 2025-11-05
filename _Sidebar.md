@@ -11,19 +11,19 @@ APIs
   - [Use cases](customer-cases)
 - [Custody](custody-api)
   - [Data model](custody-data-model)
-  - [Modelling principles](custody-modelling-principles)
   - [Enumerations](custody-enumerations)
   - [Use cases](custody-cases)
+  - [Implementation guidelines](custody-implementation-guidelines)
 - [Trading](trading-api)
   - [Data model](trading-data-model)
   - [Enumerations](trading-enumerations)
     - [Order States](trading-order-states)
+  - [Implementation guidelines](trading-implementation-guidelines)
+    - [FIX mappings](trading-fix-mappings)
 
 **Implementation help**
 - [Code generation](code-generation)
   - [Polymorphism](polymorphism)
-- [Mappings](mappings)
-  - [FIX mappings](trading-fix-mappings)
 
 **Specification Guidelines**
 - [SFTI - Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
