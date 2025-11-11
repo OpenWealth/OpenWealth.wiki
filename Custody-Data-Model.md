@@ -61,8 +61,7 @@ In the context of OpenWealth the identification of the financial instrument is m
 
 ## Position
 
-A position is an entity that describes a certain amount or units of a financial instrument in a given account. It includes the information needed for the valuation at a given date/time, such as price, price type, price currency etc. The identification of a position will depend on the software used for the core banking ledger or the securities accounting. Some regard every acquired lot as a unique position and others may identify a position by its account, instrument identification, exchange and currency.
-OpenWealth requires a unique identification of the position. However it is up to the custodian bank to implement its own conventions
+A position represents a specific quantity or number of units of a financial instrument held in an account. It contains the information required for valuation at a given date and time — for example, price, price type, and price currency. How positions are identified varies by core banking or securities‑accounting systems: some treat each acquired lot as a distinct position, while others identify a position by the combination of account, instrument identifier, exchange, and currency. OpenWealth requires every position to have a unique identifier, but custodians remain free to follow their own internal identification conventions.
 
 **Entity Relationships of a position**
 
