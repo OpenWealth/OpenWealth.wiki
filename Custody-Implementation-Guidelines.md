@@ -1,14 +1,18 @@
-The strengths of an OpenAPI specification lies in the definition of manner of interaction of two interacting parties, in particular the definition of a set of URLs and associated parameters for the communication as well as the structural definition of the data contract - schema and semantics, such as enumerations and terminologies.
-Ensuring consistency of the content however is hard to achieve by the the OpenAPI definition.
-In order to achieve a maximal data quality and straight through process rate between the participant, we try to define a set of principles that encourages participants to increase data quality and common understanding of financial instruments, business events and their models.
+OpenAPI’s strength is in precisely defining how two parties interact: the URL surface, request parameters, and the structural data contract—schemas, enumerations, and terminologies. However, OpenAPI alone does not guarantee consistency or high data quality across participants. To maximize straight‑through processing and reduce friction, we define a set of principles that encourage consistent, high‑quality data and a shared understanding of financial instruments, business events, and their models.
 
-In addition to specifying the the OpenWealth interface in a machine readable format (i.e. OpenApi spec), OpenWealth strives for a common understanding of positions and business events. OpenWealth considers the common modeling of business events as important as the structural specification for an essential gain of interoperability and reduction of implementation costs.
+Beyond publishing the OpenWealth interface as a machine‑readable OpenAPI specification, OpenWealth promotes a common semantic model for positions and business events. We consider shared business‑event modeling to be as important as structural schemas: it is essential for true interoperability and for lowering implementation and maintenance costs.
 
 For this purpose a number of guidelines and principles have been elaborated:
 
 ## Positions
 
-TBD
+As described in the [data model article](custody-data-model#position) a position represents a specific quantity or number of units of a financial instrument held in an account. It contains the information required for valuation at a given date and time — for example, price, price type, and price currency. How positions are identified varies by core banking or securities‑accounting systems: some treat each acquired lot as a distinct position, while others identify a position by the combination of account, instrument identifier, exchange, and currency. OpenWealth requires every position to have a unique identifier, but custodians remain free to follow their own internal identification conventions. Principals include the following:
+
+* For any given date the units held of a position must correspond to the sum of movements on this position given by the past transactions, respecting that the movementDate is less or equal to the given date.
+
+* If a movement ceases to be exposed in the list of positions at a given date (due to sale, maturity, expiry, exchange etc) a transaction record representing this business event must be present, which 'books out' the position. This also applies to closing of OTC contracts etc.
+
+* If a price of a position is corrected backwards in time (i.e. delayed fund valuation) this impacts the valuation of historic records. If historic records are available in the API they should from this moment on with the corrected price. Preferrable the consumer is notified via notifications API about the change and can therefore fetch corrected values
 
 ## Transactions
 
