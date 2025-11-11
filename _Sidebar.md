@@ -12,6 +12,8 @@ APIs
 - [Custody](custody-api)
   - [Data model](custody-data-model)
   - [Enumerations](custody-enumerations)
+    - [Instrument types](custody-instrument-types)
+    - [Transaction type](custody-transaction-types)
   - [Use cases](custody-cases)
   - [Implementation guidelines](custody-implementation-guidelines)
 - [Trading](trading-api)
