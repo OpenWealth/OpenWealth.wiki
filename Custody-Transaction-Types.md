@@ -35,7 +35,6 @@ For clarification of content we group the transaction types by business event gr
 | conversionBondShare | Conversion bond into share | CorporateAction | asset, cash | |
 | coupon | Interest payment distributed to holders of an interest bearing asset. | CorporateAction | cash, fees, taxes | [Example](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/transactions/001-bond-coupon.json) |
 | creditEvent | An occurrence of credit derivative for which the issuer of one or several underlying securities is unable to fulfill its financial obligations (as defined in terms and conditions) | OtherOTC | cash, asset | |
-| custodyFee | Custody Fee | CashTransfer | cash, taxes | |
 | decreasePrincipal | Decrease of principal amount of a ledning or bowwowing contract | OtcBorrowingLending | cash | [Call Deposit](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/transactions/011-callable-deposit-decrease-principle.json) |
 | deliveryFreeOfPayment | Security delivery free of payment | SecurityTransfer | asset | |
 | deliveryVsPayment | Security delivery against payment | SecurityTrade | cash, asset, fees, taxes | |
@@ -45,10 +44,9 @@ For clarification of content we group the transaction types by business event gr
 | dividendStock | Dividend paid to shareholders in the form of equities of the issuing corporation | CorporateAction | asset | |
 | exercise | Exercise (initiated by the holder) of a right, an option or warrant || asset, cash, fees, taxes| |
 | expiration | Expiration of a security - contract, right, an option or warrant || asset | |
-| finalLiquidationPayment | Final liquidation payment under expiration of the old security | CorporateAction |  cash, fees | |
 | fees | Fee payment | CashTransfer | cash, fees | |
+| finalLiquidationPayment | Final liquidation payment under expiration of the old security | CorporateAction |  cash, fees | |
 | fxSpot | Foreign exchange spot transaction | FX | cash | [Example](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/transactions/000-fx-spot.json) |
-| finalLiquidationPayment | A distribution of cash, assets or both. Debt may be paid in order of priority based on preferred claims to assets specified by the security. | CorporateAction | asset, cash, fees, taxes | |
 | increasePrincipal | Increase of principal amount of a borrowing or lending contract | OtcBorrowingLending | cash | |
 | inflowCash | Incoming payments related to cash account. | CashTransfer | cash | [Example](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/transactions/000-cash-inflow.json) |
 | instrumentExchange | Exchange of securities, typically a debit of one asset in exchange of a credit of another. This also includes receive and deliver security from/to fund | CorporateAction | asset | |
@@ -60,7 +58,7 @@ For clarification of content we group the transaction types by business event gr
 | other | Other transaction type not covered by enum || all movementTypes possible | |
 | outflowCash | Outgoing payments related to cash account. This covers for example the payment of bills, account transfers across banks, card payments, cash withdrawals, standing orders across clients/banks, “LSV” | CashTransfer | cash | |
 | premium | This corporate event pays shareholders an amount in cash issued from the shares premium reserve. It is similar to a dividend but with different tax implications | CorporateAction | cash, fees, taxes | |
-| prepaymentSubstitution | Prepayment substitution - conversion of fund subscription to real fund shares | CorporateAction | asset, fees, taxes | |
+| prepaymentSubstitution | Prepayment substitution - conversion of fund subscription to real fund shares | CorporateAction | asset, fees, taxes | [Example](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/transactions/003-fund-prepayment-substitution.json) |
 | receiveFreeOfPayment | Receive of security free of payment | Security transfer | asset | |
 | receiveVsPayment | Receive of security against payment | SecurityTrade | cash, asset, fees, taxes | |
 | redemption | The redemption of an entire issue outstanding of securities, for example, bonds, preferred equity, funds, by the issuer or its agent, for example, asset manager, at final maturity. | CorporateAction | cash, asset, fees, taxes | [Bond](https://github.com/OpenWealth/OpenWealth/blob/main/src/custody/components/examples/transactions/001-bond-maturity.json) |
