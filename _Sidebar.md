@@ -33,3 +33,4 @@ APIs
 - [SFTI - API Responses and HTTP Response Codes](https://github.com/swissfintechinnovations/.github/wiki/API-Responses-and-HTTP-Response-Codes)
 - [SFTI - API Versioning](https://github.com/swissfintechinnovations/.github/wiki/API-Versioning)
 - [Operation Ids](operation-id-guide)
+- [What is a resource](what-is-a-resource)
