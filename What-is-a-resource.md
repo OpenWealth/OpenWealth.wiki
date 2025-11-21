@@ -75,10 +75,10 @@ Event payload example:
 
 ```json
 {
-  "type": "task.updated",
+  "type": "transaction.updated",
   "timestamp": "2025-11-10T10:00:00Z",
   "data": {
-    "id": "acc-104f9b7a",
+    "id": "trx-104f9b7a",
     "href": "/transactions/trx-104f9b7a"
   }
 }
