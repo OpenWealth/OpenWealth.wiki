@@ -22,6 +22,7 @@ APIs
     - [Order States](trading-order-states)
   - [Implementation guidelines](trading-implementation-guidelines)
     - [FIX mappings](trading-fix-mappings)
+    - [v2 to v3 error code mappings](trading-v2-to-v3-error-code-mappings)
 
 **Implementation help**
 - [Code generation](code-generation)
