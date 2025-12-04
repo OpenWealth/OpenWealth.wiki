@@ -46,6 +46,8 @@ A Customer may be:
 
 * Customers may be linked to each other (e.g., group structures, trust frameworks)
 
+```mermaid
+
 erDiagram
     CUSTOMER ||--o{ MANDATE : "has mandates"
     CUSTOMER ||--o{ CUSTOMER2PERSON : "linked to persons"
@@ -77,6 +79,8 @@ It defines what service is provided, under which conditions, and with which dele
 * A Mandate may have multiple Persons associated via Mandate2Person
 
 * A Customer may hold multiple Mandates
+
+```mermaid
 
 erDiagram
     CUSTOMER ||--o{ MANDATE : "parent"
