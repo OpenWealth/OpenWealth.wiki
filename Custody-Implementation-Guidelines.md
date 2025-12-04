@@ -10,9 +10,9 @@ As described in the [data model article](custody-data-model#position) a position
 
 * For any given date the units held of a position must correspond to the sum of movements on this position given by the past transactions, respecting that the movementDate is less or equal to the given date.
 
-* If a movement ceases to be exposed in the list of positions at a given date (due to sale, maturity, expiry, exchange etc) a transaction record representing this business event must be present, which 'books out' the position. This also applies to closing of OTC contracts etc.
+* If a position ceases to be exposed in the list of positions at a given date (due to sale, maturity, expiry, exchange etc) a movement record representing this business event must be present, which 'books out' the position. This movement can possibly be part if a previous transaction, if at time of the transaction the movement on a future date was certain. This also applies to closing of OTC contracts etc.
 
-* If a price of a position is corrected backwards in time (i.e. delayed fund valuation) this impacts the valuation of historic records. If historic records are available in the API they should from this moment on with the corrected price. Preferrable the consumer is notified via notifications API about the change and can therefore fetch corrected values
+* If a price of a position is corrected backwards in time (i.e. delayed fund valuation) this impacts the valuation of historic records. If historic records are available in the API they should from this moment on with the corrected price. Preferably the consumer is notified via notifications API about the change and can therefore fetch corrected values
 
 ## Transactions
 
