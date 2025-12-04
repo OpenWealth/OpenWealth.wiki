@@ -44,7 +44,7 @@ Admin | Full control: delete repo, manage collaborators
 Only the **main** branch is protected:
 
 - Changes only via pull-request
-- Most recent commit must be reviewd
+- Most recent commit must be reviewed
 - Only admin team can merge
 
 
@@ -55,7 +55,7 @@ REDOCLY provides a powerful open source CLI tool for building, validating and do
 OpenWealth Repository uses `redocly cli` to generate bundles and validate/lint APIs for each pull request.
 The bundled API is then published to root of the repository folder with the according naming convention
 
-The Open Wealth repository consists of a number of components separated into files, such as schema definition for types, resources and responses.
+The OpenWealth repository consists of a number of components separated into files, such as schema definition for types, resources and responses.
 In order to create a single bundled file containing all references there is a simple bundling CLI available here:
 <https://redocly.com/docs/cli/guides/>
 
