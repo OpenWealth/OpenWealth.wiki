@@ -10,16 +10,20 @@ It ensures that the involved Customers, Mandates, Persons, and their relationshi
 
 The conceptual model follows these principles:
 
-**Customer** = legal party (natural or legal person) receiving wealth management services. Unique in it's constellation, a **customer** can be comprised of one or more persons.
+* **Customer** = legal party (natural or legal person) receiving wealth management services. Unique in it's constellation, a **customer** can be comprised of one or more persons.
 
-**Mandate** = contracted service relationship between Customer and Wealth Manager
+* **Mandate** = contracted service relationship between Customer and Wealth Manager
 
-**Person** = natural person linked to Customers and/or Mandates in defined roles
+* **Person** = natural person linked to Customers and/or Mandates in defined roles
 
-**Relationship Entities** = structures that standardize roles and contain information on the nauture of the relationship between entities between the main entities
+* **Relationship Entities** = structures that standardize roles and contain information on the nauture of the relationship between entities between the main entities
 
 Reference:
 https://github.com/OWGreg/OpenWealth_Customer_API_V3/blob/main/CLM_EM_V3_full_design.md
+
+
+***
+
 
 ## 1. Customer (Parent Entity)
 
@@ -82,10 +86,13 @@ It defines what service is provided, under which conditions, and with which dele
 
 ```mermaid
 
+%% 
 erDiagram
     CUSTOMER ||--o{ MANDATE : "parent"
     MANDATE ||--o{ MANDATE2PERSON : "role assignment"
     MANDATE2PERSON }o--|| PERSON : "role holder"
+
+```
 
 **Description**
 
