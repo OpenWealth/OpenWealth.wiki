@@ -58,6 +58,8 @@ erDiagram
     CUSTOMER ||--o{ CUSTOMER2CUSTOMER : "structure link"
     CUSTOMER2PERSON }o--|| PERSON : "role holder"
 
+```
+
 **Description**
 
 The Customer entity enables:
