@@ -27,6 +27,7 @@ APIs
 **Implementation help**
 - [Code generation](code-generation)
   - [Polymorphism](polymorphism)
+- [jsonPath Basics](jsonPath-Basics)
 
 **Specification Guidelines**
 - [SFTI - Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
