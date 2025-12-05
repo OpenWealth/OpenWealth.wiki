@@ -75,17 +75,14 @@ where 'src/custody/API.yaml' is the OAS source file and 'custodyAPI.yaml' denote
 
 ## Pipelines & workflows
 
-If changes to the specification are committed and pushed and a pull-request is opened we use pipelines to create the publishable artifacts (complete specification file) and to validate the changes in line with a set of rules and guidelines in line with the [SFTI guidelines](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs).
+If changes to the specification are committed and pushed and a pull-request is opened we use GitHub pipelines a to validate the changes in line with a set of rules and guidelines in line with the [SFTI guidelines](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs).
 
-For this purpose the following two workflows/actions are triggered:
+For this purpose the following workflow/action is triggered:
 
-**Bundle workflow**
+**Lint workflow** (`.github/workflows//pr-check-workflow.yaml`)
 - triggered by PR to main
-- bundles the API in scope, given by the PR tag (`custody`, `trading`, `customer`) and creates a bundled output file using `redocly cli`
-- triggers the **lint workflow**
-
-**Lint workflow**
-- Lints the API in scope given by parameters: API name (`custody`, `trading`, `customer`) and a commit SHA using `redocly cli`
+- lints all APIs (`API.yaml`) using `redocly cli` in the src folder (`custody`, `trading`, `customer`) according to the rules defined in `.github/redocly.yaml`
+- lints all above APIs including injected examples (`/src/{name}/components/examples`). This also validates schema conformance of examples
 
 ## Releases
 
@@ -94,4 +91,5 @@ The naming convention for the tags are:
 
 `vX.Y.Z-{apiName}`
 
-where X denotes major, Y minor and Z bugfix verion and {apiName} stands for the API in scope: `custody`, `trading`, `customer`
+where X denotes major, Y minor and Z bugfix verion and {apiName} stands for the API in scope: `custody`, `trading`, `customer`.
+Release creation by workflow TBD.
