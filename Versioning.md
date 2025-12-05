@@ -1,3 +1,8 @@
+The 3 APIs in the OpenWealth scope (customer, custody, trading) have independently undergone changes mainly driven by experiences and requirements driven by the market and the eco-system participants.
+
+In general all 3 APIs have reached a satisfying maturity level in v3.
+Even though major releases with breaking changes are expected in the future, the upgrade should require essentially less work compared to previous versions.
+
 We follow semantic versioning (SemVer) principles for API versioning:
 **semantic versioning (MAJOR.MINOR.PATCH)** by maintaining backward compatibility wherever possible, and clearly governing how fixes, minor enhancements, and major breaking changes are introduced and communicated.  
 
