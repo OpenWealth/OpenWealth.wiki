@@ -1,14 +1,9 @@
 In this section we briefly show you how to get started with the OpenWealth APIs:
 
-- [Scope](#the-openwealth-universe) - What do the OpenWealth APIs cover
 - [Read the API spec](#read-the-api-spec) - How to open an API spec in a UI
 - [Use the API spec](#use-the-api-spec) - How to work with the API spec
 - [Contribute](#contribute) - How to ask questions, raise issues and contribute
 - [Sandbox](#sandbox) - How to test and work with the API in a sandbox environment
-
-## The OpenWealth universe
-
-TBD
 
 ## Read the API spec
 
@@ -59,4 +54,5 @@ You find more details on the repository and the source files [here](https://gith
 
 ## Sandbox
 
-TBD
+A Sandbox for all OpenWealth APIs is managed by Synpulse.
+You can create an account and start exploring [here](https://sandbox.openwealth.synpulse8.com/about)
