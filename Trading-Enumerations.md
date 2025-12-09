@@ -106,5 +106,19 @@ This page contains the documentation of the most important enumerations used in 
 | invalidAllocation | an issue with a particular allocation, i.e. the allocated quantity is invalid. |
 | other | Other reason |
 
+## Cancellation and Rejection Reasons - affected property code enum (type of issue)
+
+| Enum | Description |
+| --- | --- |
+| invalid | issue with listing, i.e. base/quote instrument pair are not available on market. |
+| required | the referenced property is required |
+| notEmpty | the referenced property must not be empty |
+| notAllowed | the referenced value is not allowed |
+| insufficientQuantity | insufficient quantity or holding implied by the given value (typically in context of instruments in combination with an accountId) |
+| insufficientBuyingPower | insufficient buying power implied by the given value (typically in context of an accountId) |
+| notFound | the referenced value is not found |
+| notSupported | the referenced value is not supported |
+| other | Other reason for error |
+
 
 
