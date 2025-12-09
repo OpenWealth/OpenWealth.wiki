@@ -110,7 +110,7 @@ This page contains the documentation of the most important enumerations used in 
 
 | Enum | Description |
 | --- | --- |
-| invalid | issue with listing, i.e. base/quote instrument pair are not available on market. |
+| invalid | the referenced property is invalid |
 | required | the referenced property is required |
 | notEmpty | the referenced property must not be empty |
 | notAllowed | the referenced value is not allowed |
