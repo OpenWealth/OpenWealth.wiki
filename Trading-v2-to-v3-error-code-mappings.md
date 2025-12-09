@@ -58,7 +58,7 @@ Mappings of **AllocationCancellationCode**:
 | cashAccountMissing | Removed, handled by schema validation |  |
 | cashAccountNotFound |  | invalidAccount |
 | insufficientBuyingPower |  | other |
-| insufficientQuantityAvailable |  | other |
+| insufficientQuantityAvailable |  | invalidAllocation |
 | invalidCurrencyForAccount |  | invalidListing |
 | pretradeCheckFailed | Moved to orderCanellationReason | other |
 | safekeepingAccountMissing | Removed, handled by schema validation |  |
