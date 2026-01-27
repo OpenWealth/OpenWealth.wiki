@@ -35,7 +35,8 @@ Note that from the version 3 of the API the tradable instrument universe has bee
 
 **Order**
 
-TBD
+An order in financial trading is simply an instruction from an investor to a broker or exchange to buy or sell a financial instrument under specified conditions. Since OpenWealth supports multileg orders since the version 3 the order entity mainly consists of general properties as execution type, type in force and identification, whereas the order leg entity defines base and quote instruments, quantity and pricing information. Note that the structure has been generalized to support multileg orders as well as a larger instrument universe (i.e. derivatives, digital assets and fx). A single instrument order would consist of just one leg where the base instrument denotes the instrument that is subject of sale or purchase and the quote instrument would denote the currency received or paid.
+Note that the minimal required properties for a leg are the side the ordering party takes, base & quote instrument, the quantity and the unit reference - the instrument the quantity refers to - and the index, where the index uniquely defines the leg in the order. The index is used to ensure that allocation legs (see below) can uniquely be associated with an order leg
 
 **Allocation**
 
