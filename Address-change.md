@@ -17,7 +17,7 @@ sequenceDiagram
     end
 ```
 
-## Informing the custodian about the address change
+## Performing the address change
 ### Background
 
 The address change has been performed in the EAMs system. The EAM must identify the customer and address in the target system and send a change request on the resource in scope
