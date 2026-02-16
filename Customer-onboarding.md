@@ -67,8 +67,6 @@ Swiss law and banking practice require the bank to verify *who the client is* an
 ### Formal delivery
 TBD
 
-------
-
 ## 2. **Beneficial Ownership Declaration (when relevant)**
 ### Background
 
@@ -82,8 +80,6 @@ This is part of Swiss banks’ ongoing obligations under the banking due-diligen
 
 ### Formal delivery
 TBD
-
-------
 
 ## 3. **Source of Funds / Funds Origin Documentation**
 ### Background
@@ -102,8 +98,6 @@ Banks may ask follow-up questions to complete their risk assessment. ([Swiss Ban
 ### Formal delivery
 TBD
 
-------
-
 ## 4. **Purpose and Nature of the Relationship**
 ### Background
 
@@ -121,7 +115,6 @@ This helps the bank set appropriate monitoring standards under AML and internal 
 ### Formal delivery
 TBD
 
-------
 
 ## 5. **Contractual and Regulatory Documents**
 ### Background
@@ -139,8 +132,6 @@ In addition to client data, the EAM typically sends to the custodian:
 
 ### Formal delivery
 TBD
-
-------
 
 ## 6. **Tax-Related Information (CRS / FATCA / Swiss Reporting)**
 ### Background
