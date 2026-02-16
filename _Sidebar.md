@@ -9,7 +9,7 @@ APIs
 - [Customer](customer-api)
   - [Data model](customer-data-model)
   - [Use cases](customer-cases)
-    - [Customer onboarding](customer-onboarding)
+    - [Onboarding](onboarding)
 - [Custody](custody-api)
   - [Data model](custody-data-model)
   - [Enumerations](custody-enumerations)
