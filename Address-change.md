@@ -37,7 +37,6 @@ The address change has been performed in the EAMs system. The EAM must identify 
 ```http
 POST https://api.custodian.com/tasks HTTP/1.1
 Content-Type: application/json
-
 {
   "type": "addressChange",
   "existingResource": "/customer/123",
