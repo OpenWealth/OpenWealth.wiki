@@ -31,7 +31,7 @@ The address change has been performed in the EAMs system. The EAM must identify 
 
 - Get customers from custodian API (if not already available)
 - Create task with referenced resource and changed payload
-- Fetch status of task
+- Fetch task including status
 
 **Create task**
 ```http
