@@ -33,6 +33,7 @@ The address change has been performed in the EAMs system. The EAM must identify 
 - Create task with referenced resource and changed payload
 - Fetch status of task
 
+**Create task**
 ```http
 POST https://api.custodian.com/tasks HTTP/1.1
 Content-Type: application/json
@@ -44,7 +45,7 @@ Content-Type: application/json
   "payload": {...}
 }
 ```
-
+**Fetch task**
 ```http
-Get https://api.custodian.com/tasks/task-id HTTP/1.1
+GET https://api.custodian.com/tasks/task-id HTTP/1.1
 ```
