@@ -53,10 +53,10 @@ erDiagram
     }
 
     Customer ||--|{ customerToPersonRelation : "has multiple"
-    Customer ||--o{ Mandate : hasMultiple
+    Customer ||--o{ Mandate : "has multiple"
 
     Mandate ||--o{ Account : "has multiple Products/Accounts"
-    Mandate ||--o{ Correspondence : "has multiple2 
+    Mandate ||--o{ Correspondence : "has multiple"
     
     customerToPersonRelation }o--|| Person : "has multiple"
     Person }o--|| Person : "has multiple family members etc."
