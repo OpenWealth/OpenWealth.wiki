@@ -52,13 +52,14 @@ erDiagram
         object person
     }
 
-    Customer ||--|{ customerToPersonRelation : "has multiple"
-    Customer ||--o{ Mandate : "has multiple"
+    Customer ||--|{ customerToPersonRelation : "has multiple" 
+    Customer ||--o{ Mandate : "has multiple" 
 
-    Mandate ||--o{ Account : "has multiple Products/Accounts"
-    Mandate ||--o{ Correspondence : "has multiple"
+    Mandate ||--o{ Account : "has multiple Products/Accounts" 
+    Mandate ||--o{ Correspondence : "has multiple" 
     
-    customerToPersonRelation }o--|| Person : "has multiple"
-    Person }o--|| Person : "has multiple family members etc."
+    customerToPersonRelation }o--|| Person : "has multiple" 
+    Person }o--|| Person : "has multiple family members etc." 
+
 
 ```
