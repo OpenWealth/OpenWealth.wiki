@@ -1,4 +1,4 @@
-Highlevel entities
+## Highlevel entities
 
 ```mermaid
 erDiagram
@@ -46,26 +46,19 @@ erDiagram
         object contact
     }
 
-
-%% Relation-Definition-Objects -------------------------------
-
     customerToPersonRelation {
         string function
         string signature
         object person
     }
 
-
-%% Beziehungen
-
-    Customer ||--|{ customerToPersonRelation : hasMultiple
+    Customer ||--|{ customerToPersonRelation : "has multiple"
     Customer ||--o{ Mandate : hasMultiple
 
-    Mandate ||--o{ Account : "has multiple Products"
-    Mandate ||--o{ Correspondence : hasMultiple  
+    Mandate ||--o{ Account : "has multiple Products/Accounts"
+    Mandate ||--o{ Correspondence : "has multiple2 
     
-    customerToPersonRelation }o--|| Person : hasMultiple
+    customerToPersonRelation }o--|| Person : "has multiple"
     Person }o--|| Person : "has multiple family members etc."
-
 
 ```
