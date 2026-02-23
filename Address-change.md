@@ -6,14 +6,36 @@ An address change is commonly subject to the triggering of a compliance process 
 
 This leads to a triggering of an address change request in contrast to updating the address in synchronous manner (PUT operation). As a consequence a task with the requested change is created and the status of the task will be adapted asynchronously - the API consumer must fetch the status in order to receive updates on the task status.
 
+****Asynchronous version:****
+
 ```mermaid
 sequenceDiagram
     actor EAM
-    actor Custodian
+    actor Custodian 
     EAM->>EAM: Change of customer address
     rect rgb(191, 223, 255)
-    EAM->>Custodian: Create 'Address change' Task<br>including the updated address resource
-    Custodian->>EAM: Fetch Task status and output objects:<br>Address
+    EAM->>Custodian: Create 'Address change' Case<br>attaching the updated properties
+    activate Custodian
+    Custodian->>EAM: Case response ACK including CaseID
+    deactivate Custodian
+    end
+    rect rgb(191, 223, 255)
+    Custodian->>EAM: Fetch Case status and output objects:<br>Updated Address
+    end
+```
+
+****Synchronous version:****
+
+```mermaid
+sequenceDiagram
+    actor EAM
+    actor Custodian 
+    EAM->>EAM: Change of customer address
+    rect rgb(191, 223, 255)
+    EAM->>Custodian: Update affected address resources using PUT/PATCH operation
+    activate Custodian
+    Custodian->>EAM: Success response including changed address resource
+    deactivate Custodian 
     end
 ```
 
