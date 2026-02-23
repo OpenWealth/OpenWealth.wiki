@@ -1,4 +1,4 @@
-In the following we will describe the essential data objects, their relations and their interface representation. We will highlight conventions an try to enhance a common understanding of these objects.
+In the following the essential data objects, their relations and their interface representation are described. The conventions are highlighted and the common understanding of these objects are outlined.
 
 - [Customer](#customer)
 - [Person](#person)
