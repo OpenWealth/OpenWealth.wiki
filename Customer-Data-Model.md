@@ -73,8 +73,8 @@ erDiagram
 
 ## Customer
 
-A customer is the person or entity that enters into a wealth‑management mandate and in whose name and interest the asset/wealth manager acts.
-Under Swiss law, the client may be:
+A customer is the person or entity that enters into a contractual agreement with the custodian and in our case the external asset manager. It serves as the legal and operational anchor under which one or more mandates are managed.
+Under Swiss law, the customer may be:
 - A single natural or legal person, or
 - Multiple persons acting jointly, such as:
   - Joint account holders
@@ -131,7 +131,7 @@ erDiagram
         object[] tinList
         object[] employmentList
         object[] educationList
-        object RiskItems
+        object[] riskDocumentationItemList
         boolean isFATCA
         boolean isPEP
     }
@@ -139,7 +139,7 @@ erDiagram
 
 ## Mandate
 
-A mandate is a contractual agreement under Swiss law in which a customer (the principal) instructs an asset/wealth manager (the agent) to manage their assets with care and in the client’s best interest.
+A mandate is a contractual agreement under Swiss law in which a customer (the principal) instructs an asset/wealth manager (the agent) to manage their assets with care and in the customer’s best interest.
 It is governed primarily by the rules on Auftrag (Art. 394 ff. OR).
 
 ```mermaid
@@ -172,6 +172,6 @@ erDiagram
         *string id
         *enum type "cash, safekeeping, other"
         string number
-        string currency****
+        string currency
     }
 ```
