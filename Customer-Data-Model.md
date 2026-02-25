@@ -118,24 +118,25 @@ erDiagram
         *string lastName
         string title
         string gender
-        *object[] nationalityList
-        enum civilStatus
-        *string dateOfBirth
-        string dateOfDeath
-        string dateOfMarriage
-        string countryOfBirth
-        string countryOfDomicile
-        *object[] taxDomicileList
-        *object[] addressList
-        *object[] contactList
-        object[] tinList
-        object[] employmentList
-        object[] educationList
-        object[] riskDocumentationItemList
-        boolean isFATCA
-        boolean isPEP
+        string etc
+        %% *object[] nationalityList
+        %% enum civilStatus
+        %% *string dateOfBirth
+        %% string dateOfDeath
+        %% string dateOfMarriage
+        %% string countryOfBirth
+        %% string countryOfDomicile
+        %% *object[] taxDomicileList
+        %% *object[] addressList
+        %% *object[] contactList
+        %% object[] tinList
+        %% object[] employmentList
+        %% object[] educationList
+        %% object[] riskDocumentationItemList
+        %% boolean isFATCA
+        %% boolean isPEP
     }
-    Person {
+    LegalPerson {
         *string id
         *enum type "legal"
         string openingDate
