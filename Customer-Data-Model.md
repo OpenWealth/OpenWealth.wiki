@@ -110,7 +110,7 @@ This includes:
 erDiagram
     NaturalPerson {
         *string id
-        *enum type "natural, legal"
+        *enum type "natural"
         *string language
         string openingDate
         *string givenName
@@ -134,6 +134,12 @@ erDiagram
         object[] riskDocumentationItemList
         boolean isFATCA
         boolean isPEP
+    }
+    Person {
+        *string id
+        *enum type "legal"
+        string openingDate
+        string etc
     }
 ```
 
