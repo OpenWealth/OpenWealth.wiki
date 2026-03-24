@@ -55,3 +55,165 @@ The closed items mainly represent foundational design decisions that have alread
 | 26 | Polymorphism | Entity referencing | 20.02.2023 | Synpulse | Closed | Restricted approach implemented. | |
 | 27 | object-details | Schema simplification | 20.02.2023 | Synpulse | Closed | Unified approach implemented. | |
 | 30 | Documents | ENUM definition | 23.02.2023 | Synpulse | Closed | Closed after no feedback. | |
+
+
+<h1>Customer API – Open Item Tracker</h1>
+
+<h2>Backlog</h2>
+
+<div style="overflow-x: auto;">
+<table border="1" cellspacing="0" cellpadding="6">
+<tr>
+<th>Item</th>
+<th>Topic</th>
+<th>Description</th>
+<th>Raised on</th>
+<th>Submitter</th>
+<th>Status</th>
+<th>Comment/Solution</th>
+<th>Re-Evaluation for Customer API v3</th>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Unique identifiers</td>
+<td>The question came up how identifiers should be handled in the case of different banks. For example currently there is no single unique identifier per person which is valid for all the banks. Will there be a possibility to create an unique OpenWealth identifier or how will the keys per object be managed?</td>
+<td>28.04.2021</td>
+<td>Assetmax (Abdufarrukh Abdumalikov)</td>
+<td>Backlog</td>
+<td>Has to be discussed -> Input/feedback required by community.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>21</td>
+<td>Search for customers</td>
+<td>The topic of "finding customers/prospects" is pretty big for us. Imagine you are a bank consultant or FI, and a person sits in front of you who wants to become a customer. And the most you know is that they are probably already a customer at Bank X. Now it would be important that you can search the customer first via GET /customers with various search parameters. Based on the results you can then find the existing master data of the person in front of you and immediately start a regular customer process instead of an "anonymous" onboarding process.</td>
+<td>25.08.2022</td>
+<td>United Signals (Heiko Seebach)</td>
+<td>Backlog</td>
+<td>09.09.22: Proposal regarding search parameters will be worked out. 20.10.22: Taken up in backlog due to concerns regarding data production.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>29</td>
+<td>PUT and PATCH</td>
+<td>We need a coherent strategy for using the request methods PUT and PATCH (identification of adjusted entities). The update of static data is a challenge for banks.</td>
+<td>23.02.2023</td>
+<td>Synpulse</td>
+<td>Backlog</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>32</td>
+<td>Concurrent Updates</td>
+<td>In the case of write methods, especially PUT, there is no provision for preventing concurrent updates. Mechanisms like If-Match headers could be used to avoid overwriting concurrent changes.</td>
+<td>26.05.2023</td>
+<td>Finnova - Elena Bechtold</td>
+<td>Backlog</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>33</td>
+<td>Pagination</td>
+<td>Pagination in a stateless REST context may lead to inconsistencies if data changes between requests. This is critical in banking use cases.</td>
+<td>01.06.2023</td>
+<td>Finnova - Elena Bechtold</td>
+<td>Backlog</td>
+<td>Limit pagination to meaningful cases.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>44</td>
+<td>KYC</td>
+<td>See input of Pictet regarding gaps in the KYC.</td>
+<td>18.06.2024</td>
+<td>Pictet</td>
+<td>Backlog</td>
+<td>Discuss and close gaps in V3.</td>
+<td></td>
+</tr>
+
+</table>
+</div>
+
+<br>
+
+<h2>Closed Items</h2>
+
+<div style="overflow-x: auto;">
+<table border="1" cellspacing="0" cellpadding="6">
+<tr>
+<th>Item</th>
+<th>Topic</th>
+<th>Description</th>
+<th>Raised on</th>
+<th>Submitter</th>
+<th>Status</th>
+<th>Comment/Solution</th>
+<th>Re-Evaluation for Customer API v3</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Mandatory fields</td>
+<td>There should be an agreement within the community regarding mandatory fields to ensure consistent data flow.</td>
+<td>28.04.2021</td>
+<td>ndgit (Abel Japon)</td>
+<td>Closed</td>
+<td>Mandatory fields defined and reviewed.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>KYC</td>
+<td>KYCs can also be on persons and not solely on customers.</td>
+<td>28.04.2021</td>
+<td>Alphasys & Etops</td>
+<td>Closed</td>
+<td>Implemented in specification.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Focal point</td>
+<td>Should person or customer be on the top level?</td>
+<td>19.05.2021</td>
+<td>aixigo & Alphasys</td>
+<td>Closed</td>
+<td>Both defined as top-level.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>Domicile</td>
+<td>Handling of restricted domiciles during onboarding.</td>
+<td>09.07.2021</td>
+<td>LGT</td>
+<td>Closed</td>
+<td>Pre-check endpoint implemented.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>26</td>
+<td>Polymorphism</td>
+<td>Handling of entities referencing different objects.</td>
+<td>20.02.2023</td>
+<td>Synpulse</td>
+<td>Closed</td>
+<td>Restricted reference approach implemented.</td>
+<td></td>
+</tr>
+
+</table>
+</div>
