@@ -1,6 +1,4 @@
-# Customer API - Open Item Tracker
-
-## Backlog
+# Backlog
 
 The backlog items primarily focus on unresolved architectural and design questions that require further alignment within the community. Key themes include data model consistency (e.g. identifiers, person relations), API behavior standardization (PUT vs. PATCH, pagination, concurrency control), and gaps or inconsistencies in attribute definitions (e.g. missing maxLength, incorrect data types). Several topics are already identified as candidates for Version 3, indicating a shift from immediate implementation to more strategic redesign and harmonization efforts.
 
@@ -26,7 +24,7 @@ The backlog items primarily focus on unresolved architectural and design questio
 | 43 | legalFrom | Conversely there’s not an enum being used for the legalForm which describes a LegalPerson. | 30.05.2024 | Finnova - Mark Eccleston | Backlog | → Use an enum (AG, GmbH etc.) | |
 | 44 | KYC | See input of Pictet regarding gaps in the KYC | 18.06.2024 | Pictet | Backlog | → discuss and close gaps in V3 | |
 
-## Closed Items (Version 2)
+# Closed Items (Version 2)
 
 The closed items mainly represent foundational design decisions that have already been implemented in the current API version. These include core data model definitions (person vs. customer, relations, KYC structure), object assignments (addresses, documents), and general API behavior (endpoints, deletion strategy, response handling). A clear pattern is that many topics were resolved by introducing flexible mappings to accommodate different bank data models, while some more complex or non-essential topics were intentionally scoped out for future versions.
 
