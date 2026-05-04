@@ -90,7 +90,7 @@ Content-Type: application/json
 
 # Response 201
 {
-  "id": "case_123",
+  "id": "case-123",
   "type": "mandateOpening",
   "status": "draft",
   "title": "Mandate opening of Urs Muster",
