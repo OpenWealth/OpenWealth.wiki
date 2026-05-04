@@ -61,7 +61,7 @@ flowchart TD
 
 - **Step 1:** Create Case
 
-The case is created through CRUD operation on custody API:
+The case is created through CRUD operation at custodians API:
 
 ```
 POST /cases HTTP/1.1
@@ -100,3 +100,5 @@ Content-Type: application/json
 Sample payload: url tbd
 
 - **Step 2:** - Upload documents
+
+TBD
