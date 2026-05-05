@@ -1,6 +1,6 @@
 ## Background
 
-In the present use-case we demonstrate how a the OpenWealth Customer API should be used in order to onboard a natural person with Swiss citizenship and Swiss domicile at a partner custodian bank.
+In this use case we demonstrate how a the OpenWealth Customer API should be used in order to onboard a natural person with Swiss citizenship and Swiss domicile at a partner custodian bank.
 
 In Switzerland the legal and compliance framework around **external asset managers (EAM)** (“externe Vermögensverwalter” / “independent asset managers”) and **custodian banks** (Depotbanken) — even when the underlying client is a *natural person with Swiss citizenship and Swiss domicile* — centres heavily on **Know-Your-Customer (KYC)** and **anti-money laundering (AML)** obligations. These rules are designed to make sure the bank *knows and can verify* the identity, ownership and background of the client and the assets involved before —— and during —— the relationship.
 
@@ -101,4 +101,133 @@ Sample payload: url tbd
 
 - **Step 2:** - Upload documents
 
-TBD
+For each document in scope the document upload has to be done according to the OpenWealth Document API convention. Each document is uploaded 'case-centric' - added to a given case - by creating the document resource with structured meta data first and secondly uploading the binary content to the previously created resource:
+
+Creation of document resource:
+```
+POST /cases/case-123/documents HTTP/1.1
+Content-Type: application/json
+{
+  "type": "passportCopy",
+  "format": "pdf",
+  "fileName": "PassportCopyUrsMuster.pdf"
+}
+
+# Response 201
+{
+  "id": "document-123",
+  "type": "passportCopy",
+  "format": "pdf",
+  "fileName": "PassportCopyUrsMuster.pdf"
+}
+```
+
+Upload binary content:
+```
+PUT /cases/case-123/documents/document-123/content HTTP/1.1
+Content-Type: application/octet-stream
+
+# Response 200
+{
+  "success": "true"
+}
+```
+
+- **Step 3:** - Submit the case
+
+The case is submitted by calling a given action on the case in scope, when the API consumer (EAM) considers the provided information to be complete.
+
+Endpoint for the action:
+```
+POST /cases/case-123/submit HTTP/1.1
+Content-Type: application/json
+
+# Response 202
+{
+  "id": "case-123",
+  "type": "mandateOpening",
+  "status": "inProgress",
+  "title": "Mandate opening of Urs Muster",
+  ...
+}
+```
+
+- **Step 4:** - Await case status by notification or polling
+
+Since the processing of the case is performed in an asynchronous manner, the API consumer needs to watch the case for updates. This is commonly performed through a subscription and webhook pattern or simply through polling the case in a defined interval and detect changes.
+
+The simpler polling mechanism would simply be performed by requesting the case by id:
+```
+GET /cases/case-123 HTTP/1.1
+Content-Type: application/json
+
+# Response 200
+{
+  "id": "case-123",
+  "type": "mandateOpening",
+  "status": "awaitingData",
+  "statusReason": "CountryOfDomicile of the natural person must be provided"
+  "title": "Mandate opening of Urs Muster",
+  ...
+}
+```
+
+- **Optional Step** - Updating information on the case
+
+Generally various scenarios of missing data are possible: structured data does not comply with requirements of the custodian, the custodian does not consider the documents and evidence sufficient and requests more documents or additional forms need to be provided.
+In this simple example we illustrate how structured data can be amended/updated through a patch operation:
+
+```
+PATCH /cases/case-123 HTTP/1.1
+Content-Type: application/json
+[
+  {
+    "op": "add",
+    "path": "/content/customer/customerToPersonRelationList/0/person/countryOfDomicile",
+    "value": "CH"
+  }
+]
+
+# Response 200
+{
+  "id": "case-123",
+  "type": "mandateOpening",
+  "status": "awaitingData",
+  "statusReason": "Adress of the natural person must be provided"
+  "title": "Mandate opening of Urs Muster",
+  ...
+}
+```
+
+- **Step 5:** - Read output resources including ID's: customer, mandate, person, accounts etc.
+
+When a case has been accepted and processed typically the relevant resources and entities will be persisted or merged by the custodian in the primary/core system. It is only now that the final ID's of the resources in scope are known. In order for the API consumer to know the resulting resources including Id's the latter need to be added to the outputList of the case.
+The API consumer can fetch them like this:
+
+```
+GET /cases/case-123 HTTP/1.1
+Content-Type: application/json
+
+# Response 200
+{
+  "id": "case-123",
+  "type": "mandateOpening",
+  "status": "completed",
+  "title": "Mandate opening of Urs Muster",
+  ...
+  "outputList": [
+    {
+      "id": "customer-123",
+      "type" "customer"
+    },
+    {
+      "id": "mandate-123",
+      "type" "mandate"
+    },
+    {
+      "id": "person-123",
+      "type" "person"
+    }
+  ]
+}
+```
