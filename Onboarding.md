@@ -63,7 +63,7 @@ flowchart TD
 
 The case is created through CRUD operation at custodians API:
 
-```
+```http
 POST /cases HTTP/1.1
 Content-Type: application/json
 {
@@ -104,7 +104,8 @@ Sample payload: url tbd
 For each document in scope the document upload has to be done according to the OpenWealth Document API convention. Each document is uploaded 'case-centric' - added to a given case - by creating the document resource with structured meta data first and secondly uploading the binary content to the previously created resource:
 
 Creation of document resource:
-```
+
+```http
 POST /cases/case-123/documents HTTP/1.1
 Content-Type: application/json
 {
@@ -123,7 +124,8 @@ Content-Type: application/json
 ```
 
 Upload binary content:
-```
+
+```http
 PUT /cases/case-123/documents/document-123/content HTTP/1.1
 Content-Type: application/octet-stream
 
@@ -138,7 +140,8 @@ Content-Type: application/octet-stream
 The case is submitted by calling a given action on the case in scope, when the API consumer (EAM) considers the provided information to be complete.
 
 Endpoint for the action:
-```
+
+```http
 POST /cases/case-123/submit HTTP/1.1
 Content-Type: application/json
 
@@ -157,7 +160,8 @@ Content-Type: application/json
 Since the processing of the case is performed in an asynchronous manner, the API consumer needs to watch the case for updates. This is commonly performed through a subscription and webhook pattern or simply through polling the case in a defined interval and detect changes.
 
 The simpler polling mechanism would simply be performed by requesting the case by id:
-```
+
+```http
 GET /cases/case-123 HTTP/1.1
 Content-Type: application/json
 
@@ -177,7 +181,7 @@ Content-Type: application/json
 Generally various scenarios of missing data are possible: structured data does not comply with requirements of the custodian, the custodian does not consider the documents and evidence sufficient and requests more documents or additional forms need to be provided.
 In this simple example we illustrate how structured data can be amended/updated through a patch operation:
 
-```
+```http
 PATCH /cases/case-123 HTTP/1.1
 Content-Type: application/json
 [
@@ -204,9 +208,10 @@ TBD if action call is necessary
 ### Step 5 - Read output resources including ID's: customer, mandate, person, accounts etc.
 
 When a case has been accepted and processed typically the relevant resources and entities will be persisted or merged by the custodian in the primary/core system. It is only now that the final ID's of the resources in scope are known. In order for the API consumer to know the resulting resources including Id's the latter need to be added to the outputList of the case.
+
 The API consumer can fetch them like this:
 
-```
+```http
 GET /cases/case-123 HTTP/1.1
 Content-Type: application/json
 
