@@ -1,3 +1,9 @@
+**Table of content**
+
+- [Background](#background)
+- [Business process](#business-process)
+- [Technical process](#technical-process)
+
 ## Background
 
 In this use case we demonstrate how a the OpenWealth Customer API should be used in order to onboard a natural person with Swiss citizenship and Swiss domicile at a partner custodian bank.
