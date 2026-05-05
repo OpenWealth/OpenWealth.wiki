@@ -59,7 +59,7 @@ flowchart TD
 
 ## Technical process
 
-- **Step 1:** Create Case
+### Step 1 - Create Case
 
 The case is created through CRUD operation at custodians API:
 
@@ -99,7 +99,7 @@ Content-Type: application/json
 ```
 Sample payload: url tbd
 
-- **Step 2:** - Upload documents
+### Step 2 - Upload documents
 
 For each document in scope the document upload has to be done according to the OpenWealth Document API convention. Each document is uploaded 'case-centric' - added to a given case - by creating the document resource with structured meta data first and secondly uploading the binary content to the previously created resource:
 
@@ -133,7 +133,7 @@ Content-Type: application/octet-stream
 }
 ```
 
-- **Step 3:** - Submit the case
+### Step 3 - Submit the case
 
 The case is submitted by calling a given action on the case in scope, when the API consumer (EAM) considers the provided information to be complete.
 
@@ -152,7 +152,7 @@ Content-Type: application/json
 }
 ```
 
-- **Step 4:** - Await case status by notification or polling
+### Step 4 - Await case status by notification or polling
 
 Since the processing of the case is performed in an asynchronous manner, the API consumer needs to watch the case for updates. This is commonly performed through a subscription and webhook pattern or simply through polling the case in a defined interval and detect changes.
 
@@ -172,7 +172,7 @@ Content-Type: application/json
 }
 ```
 
-- **Optional Step** - Updating information on the case
+### Optional Step - Updating information on the case
 
 Generally various scenarios of missing data are possible: structured data does not comply with requirements of the custodian, the custodian does not consider the documents and evidence sufficient and requests more documents or additional forms need to be provided.
 In this simple example we illustrate how structured data can be amended/updated through a patch operation:
@@ -199,7 +199,9 @@ Content-Type: application/json
 }
 ```
 
-- **Step 5:** - Read output resources including ID's: customer, mandate, person, accounts etc.
+TBD if action call is necessary
+
+### Step 5 - Read output resources including ID's: customer, mandate, person, accounts etc.
 
 When a case has been accepted and processed typically the relevant resources and entities will be persisted or merged by the custodian in the primary/core system. It is only now that the final ID's of the resources in scope are known. In order for the API consumer to know the resulting resources including Id's the latter need to be added to the outputList of the case.
 The API consumer can fetch them like this:
