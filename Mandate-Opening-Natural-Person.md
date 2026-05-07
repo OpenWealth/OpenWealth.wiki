@@ -12,7 +12,7 @@ In Switzerland the legal and compliance framework around **external asset manage
 
 The EAM wants to onboard a new client, which is a natural person with Swiss citizenship and Swiss domicile. The following information (in order) must be provided:
 
-- Full identity and contact data for the natural person
+- Full identity and contact- and background-data for the natural person
 - Proof of identity documents (certified)
 - Confirmation of beneficial ownership, i.e.
   - A written declaration of beneficial ownership of all assets being deposited.
