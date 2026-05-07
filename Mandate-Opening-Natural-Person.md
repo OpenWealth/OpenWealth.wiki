@@ -176,7 +176,13 @@ Content-Type: application/json
   "id": "case-123",
   "type": "mandateOpening",
   "status": "awaitingData",
-  "statusReason": "CountryOfDomicile of the natural person must be provided"
+  "statusReasonList": [
+    {
+      "description": "Country of domicile missing on person object.",
+      "type": "missingValue",
+      "value": "/content/customer/customerToPersonRelationList/0/person/countryOfDomicile"
+    }
+  ]
   "title": "Mandate opening of Urs Muster",
   ...
 }
@@ -203,7 +209,13 @@ Content-Type: application/json
   "id": "case-123",
   "type": "mandateOpening",
   "status": "awaitingData",
-  "statusReason": "Adress of the natural person must be provided"
+  "statusReasonList": [
+    {
+      "description": "Country of domicile missing on person object.",
+      "type": "missingValue",
+      "value": "/content/customer/customerToPersonRelationList/0/person/countryOfDomicile"
+    }
+  ]
   "title": "Mandate opening of Urs Muster",
   ...
 }
