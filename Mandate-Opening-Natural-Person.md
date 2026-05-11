@@ -103,7 +103,7 @@ Content-Type: application/json
   ...
 }
 ```
-Sample payload: url tbd
+Sample payload: [here](https://github.com/OpenWealth/OpenWealth/blob/add-draft-customer-v3/src/customer/components/examples/caseCreateMandateOnboarding.json)
 
 ### Step 2 - Upload documents
 
