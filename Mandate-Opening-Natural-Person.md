@@ -180,7 +180,7 @@ Content-Type: application/json
     {
       "description": "Country of domicile missing on person object.",
       "type": "missingValue",
-      "value": "/content/customer/customerToPersonRelationList/0/person/countryOfDomicile"
+      "path": "/content/customer/customerToPersonRelationList/0/person/countryOfDomicile"
     }
   ]
   "title": "Mandate opening of Urs Muster",
@@ -213,7 +213,7 @@ Content-Type: application/json
     {
       "description": "Country of domicile missing on person object.",
       "type": "missingValue",
-      "value": "/content/customer/customerToPersonRelationList/0/person/countryOfDomicile"
+      "path": "/content/customer/customerToPersonRelationList/0/person/countryOfDomicile"
     }
   ]
   "title": "Mandate opening of Urs Muster",
