@@ -1,111 +1,73 @@
-Open the spec in Swagger here (Customer API V2): <a href="https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/OpenWealth/OpenWealth/refs/heads/main/customerManagementAPI.yaml" target="_blank">Customer API</a>
+## Purpose
 
-# OpenWealth Customer API
+The Customer API is part of the OpenWealth APIs and standardises the exchange of customer information between a custody bank and an external party (typically a WealthTech such as a CRM or PMS). It is the contract used to drive the customer lifecycle end‑to‑end:
 
-**Entity Model Overview**
+- **Customer onboarding** — creating a new customer relationship along with the associated persons.
+- **Mandate / account opening** — opening a new investment mandate under an existing customer.
+- **Reviews** — periodic KYC reviews and refreshes of customer data.
+- **Modification of data** — targeted updates to existing customers, persons, mandates, powers of attorney, or correspondence settings.
 
-The Customer API provides the data foundation for onboarding new clients and maintain the client-data during the customer-lifecycle within the OpenWealth ecosystem.
+The current version of the API focuses on natural persons; the structure supports the management of companies, complex structures but use cases have not been worked out in detail.
 
-It ensures that the involved Customers, Mandates, Persons, and their relationships are represented in a consistent, correct and API-ready way.
+## Main resources
 
-The conceptual model follows these principles:
+The API is organised around six main RESTful resources:
 
-* **Customer** = legal party (natural or legal person) receiving wealth management services. Unique in it's constellation, a **customer** can be comprised of one or more persons.
+| Resource | Purpose |
+|---|---|
+| `customer` | The overall customer relationship held with the bank. |
+| `person` | A natural (or legal) person involved in one or more customer relationships. |
+| `mandate` | A mandate (e.g. discretionary, advisory, execution‑only) held under a customer. |
+| `powerOfAttorney` | A power of attorney granted on a mandate to another person. |
+| `correspondence` | Correspondence configuration (salutation, address, communication channels) for a mandate. |
+| `document` | Documents associated with a customer, mandate or case. Endpoints for this resource will be added in a later step. |
 
-* **Mandate** = contracted service relationship between Customer and Wealth Manager
+Each resource has its own URL space (e.g. `/customers/{customerId}`, `/customers/{customerId}/mandates/{mandateId}`) and its own JSON schema under `components/schemas/`.
 
-* **Person** = natural person linked to Customers and/or Mandates in defined roles
+## Why a case‑centric workflow
 
-* **Relationship Entities** = structures that standardize roles and contain information on the nauture of the relationship between entities between the main entities
+For compliance reasons the lifecycle operations above cannot be modelled as plain synchronous CRUD calls on the underlying resources. Onboarding a customer, opening a mandate, or modifying KYC data typically requires the bank to perform validation, approval, and recording steps before the operation can be considered effective. The API therefore introduces an additional resource — the **`case`** — that acts as the workflow container for every such operation.
 
-Reference:
-https://github.com/OWGreg/OpenWealth_Customer_API_V3/blob/main/CLM_EM_V3_full_design.md
+The pattern is:
 
+1. The external party opens a **case** in a classic RESTful fashion (`POST /cases`).
+2. The case carries the **intent** of the operation (`type`, e.g. `addCustomer`, `addMandate`, `modifyObject`, `removeObject`) and the **payload** of the operation in its `content` field.
+3. The case is the meeting point between the two parties: the consumer drafts and submits it, the bank progresses it through its workflow (`draft` → `open` → `inProgress` → `pendingApproval` → `approved` / `rejected` → `completed` / `cancelled`).
 
-***
+This case‑centric approach keeps the API consumer in a familiar RESTful model while still allowing the bank to enforce its compliance workflow behind the scenes.
 
+## Documents and case submission
 
-## 1. Customer (Parent Entity)
+Because every lifecycle operation flows through a case, the case is also the natural place to attach supporting evidence. While a case is in `draft` state the consumer can:
 
-The Customer entity is the top-level parent in the Customer API.
-A Customer may be:
+- Upload one or more **documents** to the case (KYC forms, identification, signed mandate, source‑of‑wealth evidence, etc.) via the `documentList`.
+- Adjust the `content` payload until it is ready.
+- **Submit** the case as an explicit action — moving it from `draft` into the bank's workflow.
 
-* one or multiple natural person
+Documents that are attached to the case become first‑class resources of their own once the case is completed, and remain linked to the resulting customer / mandate / person.
 
-* a legal entity (company, foundation, association) - currently out of scope for V3
+## Communicating outputs back to the consumer
 
-* a trust or fiduciary structure - currently out of scope for V3
+A case produces results — typically one or more new or modified resources on the bank's side (a new customer, a new mandate, an updated person, an indexed document). The `Case` schema exposes two arrays for this:
 
-* an insurance vehicle - currently out of scope for V3
+- **`outputList`** — populated by the bank as the case progresses. Each entry references a resource that was created or modified by processing the case (`resourceType`, `resourceId`, `resourceUri`), so the consumer can fetch it directly without having to know the URL conventions in advance.
+- **`documentList`** — the documents associated with the case, both those uploaded by the consumer and those generated by the bank.
 
-* any other client structure receiving wealth services
+Both fields make the case self‑describing: a consumer that retrieves a completed case knows exactly which resources were affected and where to fetch them.
 
-* It represents the legal contracting party and acts as the root container for Mandates.
+## Embedding vs. referencing
 
-**Cardinalities**
+Many of the API's relationships (e.g. customer ↔ person, mandate ↔ powerOfAttorney person, case ↔ content) can be expressed in two equivalent ways. The schemas are deliberately modelled to support both:
 
-* One Customer may have zero to many Mandates
+- **By object id** — pass only the identifier (e.g. `personId`, `customerId`) when the referenced resource already exists at the bank. This is the lightweight form used in look‑ups and updates.
+- **By embedded object** — pass the full nested object (e.g. `person`, `customer`) when the referenced resource does not yet exist and should be created as part of the same case, or when the consumer wants to ship a complete snapshot.
 
-* One Customer may be linked to zero to many Persons through Customer2Person
+For example, `PersonToCustomerRelation` exposes both a `personId` field and a `person` object; `PowerOfAttorney` exposes both `personId` and `person`. Producers and consumers can choose whichever form best fits the use case.
 
-* Customers may be linked to each other (e.g., group structures, trust frameworks)
+## Summary
 
-```mermaid
-
-erDiagram
-    CUSTOMER ||--o{ MANDATE : "has mandates"
-    CUSTOMER ||--o{ CUSTOMER2PERSON : "linked to persons"
-    CUSTOMER ||--o{ CUSTOMER2CUSTOMER : "structure link"
-    CUSTOMER2PERSON }o--|| PERSON : "role holder"
-
-```
-
-**Description**
-
-The Customer entity enables:
-
-* Representation of individuals and complex structures (families, corporates, trusts, foundations)
-
-* Grouping of assets and mandates
-
-* Regulatory classification (client type, investor category, DoA frameworks)
-
-* A unified root entity for onboarding and lifecycle processes
-
-
-## 2. Mandate
-
-A Mandate represents the contractual or operational agreement between the Customer and the Wealth Manager.
-It defines what service is provided, under which conditions, and with which delegation or limitations.
-
-**Cardinalities**
-
-* A Mandate belongs to exactly one Customer
-
-* A Mandate may have multiple Persons associated via Mandate2Person
-
-* A Customer may hold multiple Mandates
-
-```mermaid
-
-%% 
-erDiagram
-    CUSTOMER ||--o{ MANDATE : "parent"
-    MANDATE ||--o{ MANDATE2PERSON : "role assignment"
-    MANDATE2PERSON }o--|| PERSON : "role holder"
-
-```
-
-**Description**
-
-A Mandate typically covers:
-
-* Service type (Advisory, Discretionary, Execution-Only, etc.)
-
-* Delegation rights (DoA)
-
-* Regulatory constraints
-
-* Operational settings (reporting, execution rules, investment guidelines)
-
-Mandates are the transactional containers tying Customer, Persons, accounts, and services together.
+- The API is **case‑driven**: every lifecycle operation is opened as a case, progressed through a defined workflow, and completed with a structured set of outputs.
+- The main resources — **customer, person, mandate, powerOfAttorney, correspondence, document** — describe *what* is being managed; the **case** describes *how* and *when* changes are made.
+- Documents can be attached to the case before submission, allowing the consumer to ship the operation and its supporting evidence together.
+- The `outputList` and `documentList` give the consumer a complete picture of what the bank produced from a case.
+- The schemas accept references either as embedded objects or as object ids, giving callers flexibility between full payloads and lightweight references.
