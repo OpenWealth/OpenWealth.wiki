@@ -24,6 +24,61 @@ The API is organised around six main RESTful resources:
 
 Each resource has its own URL space (e.g. `/customers/{customerId}`, `/customers/{customerId}/mandates/{mandateId}`) and its own JSON schema under `components/schemas/`.
 
+## Structured data contract limitations
+
+The schemas in this API define a **structured data contract** between the sending and the receiving party. It is important to be explicit about what such a contract can and cannot cover. The API can only express in structured form what *every* participant in the ecosystem is able to produce and consume in structured form — i.e. data that is **mutually available and mappable** end‑to‑end. Anything that is not commonly mappable across all systems does not belong in the structured schema; it belongs in a linked artefact (document, questionnaire) attached to the case.
+
+The contract is therefore deliberately the **intersection** of what producers and consumers can reliably exchange, not the union. Pushing the contract beyond this line creates fields that some systems cannot populate and others cannot interpret, which silently degrades data quality across the network.
+
+### Guiding principles
+
+The following principles define the boundary of the structured data contract:
+
+1. **Mutual mappability** — an attribute is only included in the schema if every relevant party in the ecosystem can both produce it and interpret it without ambiguity. If a producer cannot supply it or a consumer cannot use it, it does not belong in the structured contract.
+2. **Stable semantics over coverage** — fewer attributes with precise, agreed meaning are preferred over more attributes with fuzzy or system‑specific interpretation.
+3. **Curated enumerations** — enumerated values represent agreed taxonomies, not a dump of every value seen in the wild. New values are added only when they have a shared meaning across the ecosystem; everything else uses the explicit `other` value, optionally accompanied by a free‑text override field (e.g. `typeOverride`, `additionalInformation`).
+4. **Optionality reflects ecosystem reality** — an attribute is marked as required only if every consumer can rely on every producer to deliver it. Bank‑specific or jurisdiction‑specific requirements are *not* hardcoded as required at the contract level.
+5. **No proprietary extensions in the core schemas** — bank‑specific, product‑specific or jurisdiction‑specific fields are not added to the shared schema. They are exchanged outside the structured payload, through linked artefacts referenced from the case.
+6. **Extension via linked artefacts, not free‑form fields** — anything that falls outside the shared structured contract is captured as a document or a questionnaire attached to the case, rather than as free‑form data smuggled into the structured payload.
+7. **Bank‑specific requirements are surfaced explicitly** — when the receiving party needs information that is not in the shared schema, it asks for it explicitly (see *Questionnaires as case outputs* below) rather than rejecting the case for missing data the consumer had no way of providing.
+
+These principles deliberately keep the structured contract narrow. The trade‑off is that some information the bank needs cannot be carried in the structured payload — and that gap is closed through questionnaires.
+
+### Questionnaires as case outputs
+
+The case `outputList` is the natural place to surface a request for additional, bank‑specific information that is outside the structured contract. The same mechanism that exposes created or modified resources after a case progresses can be reused to expose a **questionnaire** the consumer must complete.
+
+The pattern is:
+
+1. The consumer opens a case (e.g. `addCustomer`, `addMandate`) and submits whatever it can express through the structured schema.
+2. The bank evaluates the case and determines that additional, bank‑specific information is required (e.g. a tax declaration for a specific jurisdiction, a suitability questionnaire, a source‑of‑wealth deep‑dive).
+3. The bank populates the case `outputList` with one or more entries pointing to a **questionnaire resource** — for example as an interactive online form or as a fillable PDF hosted by the bank.
+
+   ```json
+   {
+     "outputList": [
+       {
+         "resourceType": "questionnaire",
+         "resourceId": "q-suitability-2025-001",
+         "resourceUri": "/questionnaires/q-suitability-2025-001"
+       },
+       {
+         "resourceType": "document",
+         "resourceId": "form-w8ben-blank",
+         "resourceUri": "/documents/form-w8ben-blank.pdf"
+       }
+     ]
+   }
+   ```
+
+4. The consumer fetches the referenced resources from `resourceUri`. Depending on the type:
+   - an **online form** can be rendered directly in the consumer's UI (the bank exposes it as a URL the consumer can embed or redirect to) or completed by the end customer through a link;
+   - a **PDF form** can be downloaded, filled in by the end customer, signed and re‑uploaded.
+5. The completed questionnaire is returned to the bank as a document attached to the same case (via `documentList`), or — depending on the workflow — as a follow‑up case referencing the original one.
+6. The bank picks up the completed questionnaire, continues processing the case and, once satisfied, transitions it to `approved` / `completed`.
+
+This pattern preserves the boundary of the structured contract: data that *can* be exchanged structurally goes through the schema, data that *cannot* be exchanged structurally is exchanged as a referenced form whose lifecycle is anchored on the case. The consumer always knows, by inspecting the case, exactly what is still expected of them.
+
 ## Why a case‑centric workflow
 
 For compliance reasons the lifecycle operations above cannot be modelled as plain synchronous CRUD calls on the underlying resources. Onboarding a customer, opening a mandate, or modifying KYC data typically requires the bank to perform validation, approval, and recording steps before the operation can be considered effective. The API therefore introduces an additional resource — the **`case`** — that acts as the workflow container for every such operation.
