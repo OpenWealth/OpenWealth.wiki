@@ -1,5 +1,3 @@
-## Purpose
-
 The Customer API is part of the OpenWealth APIs and standardises the exchange of customer information between a custody bank and an external party (typically a WealthTech such as a CRM or PMS). It is the contract used to drive the customer lifecycle end‑to‑end:
 
 - **Customer onboarding** — creating a new customer relationship along with the associated persons.
