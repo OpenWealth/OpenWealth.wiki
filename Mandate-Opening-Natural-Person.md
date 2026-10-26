@@ -243,15 +243,18 @@ Content-Type: application/json
   "outputList": [
     {
       "id": "customer-123",
-      "type" "customer"
+      "type" "customer",
+      "uri": "/customers/customer-123"
     },
     {
       "id": "mandate-123",
-      "type" "mandate"
+      "type": "mandate",
+      "uri": "/customers/customer-123/mandates/mandate-123"
     },
     {
       "id": "person-123",
-      "type" "person"
+      "type" "person",
+      "uri": "/persons/person-123"
     }
   ]
 }
