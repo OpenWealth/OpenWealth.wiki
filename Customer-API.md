@@ -18,7 +18,7 @@ The API is organised around six main RESTful resources:
 | `mandate` | A mandate (e.g. discretionary, advisory, execution‑only) held under a customer. |
 | `powerOfAttorney` | A power of attorney granted on a mandate to another person. |
 | `correspondence` | Correspondence configuration (salutation, address, communication channels) for a mandate. |
-| `document` | Documents associated with a customer, mandate or case. Endpoints for this resource will be added in a later step. |
+| `document` | Documents associated with a customer, mandate or case. Documents of a case are managed via `/cases/{caseId}/documents`; endpoints for documents of other resources will be added in a later step. |
 
 Each resource has its own URL space (e.g. `/customers/{customerId}`, `/customers/{customerId}/mandates/{mandateId}`) and its own JSON schema under `components/schemas/`.
 
@@ -50,7 +50,7 @@ The pattern is:
 
 1. The consumer opens a case (e.g. `addCustomer`, `addMandate`) and submits whatever it can express through the structured schema.
 2. The bank evaluates the case and determines that additional, bank‑specific information is required (e.g. a tax declaration for a specific jurisdiction, a suitability questionnaire, a source‑of‑wealth deep‑dive).
-3. The bank populates the case `outputList` with one or more entries pointing to a **questionnaire resource** — for example as an interactive online form or as a fillable PDF hosted by the bank.
+3. The bank sets the case to `actionRequired` and populates the case `outputList` with one or more entries pointing to a **questionnaire resource** — for example as an interactive online form or as a fillable PDF hosted by the bank.
 
    ```json
    {
@@ -72,8 +72,8 @@ The pattern is:
 4. The consumer fetches the referenced resources from `uri`. Depending on the type:
    - an **online form** can be rendered directly in the consumer's UI (the bank exposes it as a URL the consumer can embed or redirect to) or completed by the end customer through a link;
    - a **PDF form** can be downloaded, filled in by the end customer, signed and re‑uploaded.
-5. The completed questionnaire is returned to the bank as a document attached to the same case (via `documentList`), or — depending on the workflow — as a follow‑up case referencing the original one.
-6. The bank picks up the completed questionnaire, continues processing the case and, once satisfied, transitions it to `approved` / `completed`.
+5. The completed questionnaire is returned to the bank as a document attached to the same case (via `documentList`) and the case is submitted again, or — depending on the workflow — as a follow‑up case referencing the original one.
+6. The bank picks up the completed questionnaire, continues processing the case and, once satisfied, transitions it via `pendingApproval` to `approved` and finally `completed`.
 
 This pattern preserves the boundary of the structured contract: data that *can* be exchanged structurally goes through the schema, data that *cannot* be exchanged structurally is exchanged as a referenced form whose lifecycle is anchored on the case. The consumer always knows, by inspecting the case, exactly what is still expected of them.
 
@@ -85,17 +85,64 @@ The pattern is:
 
 1. The external party opens a **case** in a classic RESTful fashion (`POST /cases`).
 2. The case carries the **intent** of the operation (`type`, e.g. `addCustomer`, `addMandate`, `modifyObject`, `removeObject`) and the **payload** of the operation in its `content` field.
-3. The case is the meeting point between the two parties: the consumer drafts and submits it, the bank progresses it through its workflow (`draft` → `open` → `inProgress` → `pendingApproval` → `approved` / `rejected` → `completed` / `cancelled`).
+3. The case is the meeting point between the two parties: the consumer drafts and submits it, the bank progresses it through its workflow (`draft` → `submitted` → `inProgress` → `pendingApproval` → `approved` → `completed`). The bank can return the case to the consumer with `actionRequired` when further information is needed, or end it with `rejected`; the consumer can withdraw a submitted case, which ends it with `cancelled`.
+
+### Case lifecycle
+
+```mermaid
+stateDiagram-v2
+    direction LR
+
+    [*] --> draft : POST /cases
+    draft --> [*] : DELETE
+    draft --> submitted : submit
+
+    submitted --> inProgress : bank
+    submitted --> actionRequired : bank
+    submitted --> cancelled : cancel
+
+    actionRequired --> submitted : submit
+    actionRequired --> cancelled : cancel
+
+    inProgress --> actionRequired : bank
+    inProgress --> pendingApproval : bank
+    inProgress --> rejected : bank
+    inProgress --> cancelled : cancel (bank accepts)
+
+    pendingApproval --> inProgress : bank
+    pendingApproval --> approved : bank
+    pendingApproval --> rejected : bank
+    pendingApproval --> cancelled : cancel (bank accepts)
+
+    approved --> completed : bank
+
+    rejected --> [*]
+    completed --> [*]
+    cancelled --> [*]
+```
+
+| Status | Update case (`PUT`) | Delete case | Add / change documents | `submit` | `cancel` |
+|---|:-:|:-:|:-:|:-:|:-:|
+| `draft` | ✅ | ✅ | ✅ | ✅ | – |
+| `submitted` | – | – | – | – | ✅ |
+| `actionRequired` | ✅ | – | ✅ | ✅ | ✅ |
+| `inProgress` | – | – | – | – | request |
+| `pendingApproval` | – | – | – | – | request |
+| `approved`, `rejected`, `completed`, `cancelled` | – | – | – | – | – |
+
+The status itself is read‑only and only changes through the bank's workflow or the `submit` and `cancel` actions (`POST /cases/{caseId}/actions/{action}`). A `cancel` in `inProgress` or `pendingApproval` is a request the bank may decline. Operations that are not allowed in the current status are answered with `409 Conflict`.
 
 This case‑centric approach keeps the API consumer in a familiar RESTful model while still allowing the bank to enforce its compliance workflow behind the scenes.
 
 ## Documents and case submission
 
-Because every lifecycle operation flows through a case, the case is also the natural place to attach supporting evidence. While a case is in `draft` state the consumer can:
+Because every lifecycle operation flows through a case, the case is also the natural place to attach supporting evidence. While a case is in `draft` or `actionRequired` state the consumer can:
 
 - Upload one or more **documents** to the case (KYC forms, identification, signed mandate, source‑of‑wealth evidence, etc.) via the `documentList`.
 - Adjust the `content` payload until it is ready.
-- **Submit** the case as an explicit action — moving it from `draft` into the bank's workflow.
+- **Submit** the case as an explicit action — moving it from `draft` (or `actionRequired`) to `submitted` and into the bank's workflow.
+
+Once the case is submitted, documents can no longer be added or changed unless the bank returns the case with `actionRequired`.
 
 Documents that are attached to the case become first‑class resources of their own once the case is completed, and remain linked to the resulting customer / mandate / person.
 
@@ -104,7 +151,8 @@ Documents that are attached to the case become first‑class resources of their 
 A case produces results — typically one or more new or modified resources on the bank's side (a new customer, a new mandate, an updated person, an indexed document). The `Case` schema exposes two arrays for this:
 
 - **`outputList`** — populated by the bank as the case progresses. Each entry references a resource that was created or modified by processing the case (`type`, `id`, `uri`), so the consumer can fetch it directly without having to know the URL conventions in advance.
-- **`documentList`** — the documents associated with the case, both those uploaded by the consumer and those generated by the bank.
+- **`documentList`** — the documents added to the case by the consumer. Documents provided or generated by the bank are referenced in `outputList`.
+- **`statusReasonList`** — set by the bank to explain the current status, e.g. which values or documents are missing when the case is in `actionRequired`, or why it was `rejected`.
 
 Both fields make the case self‑describing: a consumer that retrieves a completed case knows exactly which resources were affected and where to fetch them.
 
@@ -121,6 +169,6 @@ For example, `PersonToCustomerRelation` exposes both a `personId` field and a `p
 
 - The API is **case‑driven**: every lifecycle operation is opened as a case, progressed through a defined workflow, and completed with a structured set of outputs.
 - The main resources — **customer, person, mandate, powerOfAttorney, correspondence, document** — describe *what* is being managed; the **case** describes *how* and *when* changes are made.
-- Documents can be attached to the case before submission, allowing the consumer to ship the operation and its supporting evidence together.
-- The `outputList` and `documentList` give the consumer a complete picture of what the bank produced from a case.
+- Documents can be attached to the case before submission (and when the bank requests more information), allowing the consumer to ship the operation and its supporting evidence together.
+- The `outputList` gives the consumer a complete picture of what the bank produced from a case; the `documentList` holds what the consumer provided.
 - The schemas accept references either as embedded objects or as object ids, giving callers flexibility between full payloads and lightweight references.
