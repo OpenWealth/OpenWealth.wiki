@@ -138,7 +138,7 @@ This case‑centric approach keeps the API consumer in a familiar RESTful model 
 
 Because every lifecycle operation flows through a case, the case is also the natural place to attach supporting evidence. While a case is in `draft` or `actionRequired` state the consumer can:
 
-- Upload one or more **documents** to the case (KYC forms, identification, signed mandate, source‑of‑wealth evidence, etc.) via the `documentList`.
+- Upload one or more **documents** to the case (KYC forms, identification, signed mandate, source‑of‑wealth evidence, etc.) via the case centric `/case/{caseId}/documents` endpoint.
 - Adjust the `content` payload until it is ready.
 - **Submit** the case as an explicit action — moving it from `draft` (or `actionRequired`) to `submitted` and into the bank's workflow.
 
@@ -170,5 +170,5 @@ For example, `PersonToCustomerRelation` exposes both a `personId` field and a `p
 - The API is **case‑driven**: every lifecycle operation is opened as a case, progressed through a defined workflow, and completed with a structured set of outputs.
 - The main resources — **customer, person, mandate, powerOfAttorney, correspondence, document** — describe *what* is being managed; the **case** describes *how* and *when* changes are made.
 - Documents can be attached to the case before submission (and when the bank requests more information), allowing the consumer to ship the operation and its supporting evidence together.
-- The `outputList` gives the consumer a complete picture of what the bank produced from a case; the `documentList` holds what the consumer provided.
+- The `outputList` gives the consumer a complete picture of what the bank produced from a case.
 - The schemas accept references either as embedded objects or as object ids, giving callers flexibility between full payloads and lightweight references.
