@@ -7,7 +7,7 @@ In the following we will describe the essential data objects, their relations an
 - [Position](#position)
 - [Transaction](#transaction)
 - [Movement](#movement)
-
+- [Credit Limit](#credit-limit)
 
 ## Customer
 
@@ -150,3 +150,84 @@ erDiagram
 ## Movement
 
 A movement is an entity that describes a change in units of a particular financial instrument in a given account. Typically a prize is associated with the movement, for example, the purchase price of a security. A transaction encloses one or more movements of one or more financial instruments. A purchase of a stock for example can consist of the purches units of the particular stock and a number of movements on the associated cash account, such as gross amount (units * price), brokerage fee, stamp and/or other local taxes.
+
+## Credit Limit
+
+>this section will apply only in v4 of the API
+
+A credit limit is the maximum amount of credit a custodian bank grants a customer. Credit limits are retrieved per customer (`/customers/{customerId}/limits`) and must be uniquely identified with an id. Credits held by the customer (financial instruments of type `credit`) reference the limit they draw on through `limitId`, so several credits can share one limit.
+
+The type of a credit limit describes how it is secured:
+
+- `lombard`: secured by pledged assets such as securities or account balances.
+- `mortgage`: secured by real estate.
+- `unsecured`: granted without collateral.
+- `guarantee`: a limit for guarantees issued on behalf of the customer.
+- `other`: any other type of credit limit.
+
+All amounts of a credit limit are expressed in its reference currency, including the market value of its collateral:
+
+- `limit`: the maximum principal amount allowed by the credit contract.
+- `lendingValue`: the maximum amount the bank is willing to lend based on the current value of the collateral.
+- `usage`: the amount of the limit currently in use.
+
+A secured limit lists its collateral in `collateralList`. Each collateral item is an account balance (`account`), a financial instrument position (`instrument`, with `positionId` pointing to the position) or another asset (`other`). The lending value ratio is the percentage of the market value the bank lends against. The lending value of a limit is typically the sum of `marketValue` × `lendingValueRatio` / 100 over its collateral, and the amount still available is the lower of `limit` and `lendingValue`, minus `usage`.
+
+> ***Example:***
+A lombard limit of CHF 100,000 is secured by Novartis shares with a market value of CHF 50,000 (lending value ratio 70%) and a cash balance of CHF 20,000 (ratio 90%). The lending value is 35,000 + 18,000 = CHF 53,000. With a usage of CHF 25,000, the customer can draw a further CHF 28,000.
+
+**Entity Relationships of a credit limit**
+
+```mermaid
+erDiagram
+    Customer ||--o{ CreditLimit : has
+    Customer {
+        string id
+    }
+    CreditLimit ||--o{ Collateral : "secured by"
+    CreditLimit {
+        string id
+        string type "lombard, mortgage, unsecured, guarantee, other"
+        string referenceCurrency
+        number limit "Maximum principal amount allowed by the credit contract"
+        number lendingValue "Maximum amount lendable based on the collateral value"
+        number usage "Amount of the limit currently in use"
+        object[] collateralList
+    }
+    Credit }o--o| CreditLimit : "draws on"
+    Credit {
+        string type "credit"
+        string name
+        object principalAmount
+        object interestRate
+        string limitId
+    }
+    Collateral {
+        string type "account, instrument, other"
+        string name
+        object quantity
+        number marketValue "In the reference currency of the credit limit"
+        number lendingValueRatio "Percentage of the market value that can be lent"
+        string positionId
+        object account
+        object financialInstrument
+    }
+    Collateral }o--o| Account : references
+    Account {
+        string id
+        string type
+        string number
+        string iban
+        string referenceCurrency
+    }
+    Collateral }o--o| FinancialInstrument : references
+    FinancialInstrument {
+        string type
+        string name
+        object[] identificationList
+    }
+    Collateral }o--o| Position : references
+    Position {
+        string id
+    }
+```
