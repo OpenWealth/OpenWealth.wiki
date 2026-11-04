@@ -131,7 +131,7 @@ Every order has a `status`, and `GET /orders/{orderId}/states` returns its histo
 
 `acknowledged` → `accepted` → `placed` → `filled` → `executed`
 
-`filled` means the market has executed the whole order. `executed` is the final status, reached once the fills have been allocated to the clients. All statuses and the transitions between them are described in the [entity model](Docs/EntityModel.md#order-status).
+`filled` means the market has executed the whole order. `executed` is the final status, reached once the fills have been allocated to the clients. All statuses and the transitions between them are described in the [entity model](https://github.com/OpenWealth/OpenWealth/wiki/trading-data-model).
 
 `GET /orders` returns open orders only, so use `GET /orders/{orderId}` to read an order after it has closed.
 
@@ -188,7 +188,7 @@ The TPP can also receive event notifications as webhooks. The endpoint it has to
 
 # Documentation
 
-The [entity model](Docs/EntityModel.md) describes the business objects, how they relate to each other, the order statuses and the main enumerations.
+The [entity model](https://github.com/OpenWealth/OpenWealth/wiki/trading-data-model) describes the business objects, how they relate to each other, the order statuses and the main enumerations.
 
 A general introduction on how to use OpenAPI specifications can be found here:
 
