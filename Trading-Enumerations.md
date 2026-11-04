@@ -39,14 +39,7 @@ This page contains the documentation of the most important enumerations used in 
 | --- | --- |
 | heartbeat | This event is sent to check if the receiving server is responsive. |
 | order:doneForDay | Order not, or partially, filled; no further executions forthcoming for the trading day. |
-| order:orderStatusUpdate | Status of the order has changed |
-| order:pendingReplace | Order with an Order Cancel/Replace Request pending . This does not indicated that the order has been replaced. |
-| order:replace | The replacement of the order has been successful. |
-| order:restate | Sell-side adjustement of an order without the electronical request of the customer. This is used for orders and corporate actions, changes communicated verbally to the sellside either due to normal business practices or as an emergency measure when electronic systems are not available, repricing of orders by the sellside (such as making Sell Short orders compliant with uptick / downtick rules), or other reasons (Broker option). |
-| order:suspend | Order has been placed in suspended state. |
-| order:trade | Fill or partial fill on the order. |
-| order:tradeCancel | A previously traded execution is deemed invalid. Trade Cancel applies at the execution level and is used to cancel an execution which has been reported in error. |
-| order:tradeCorrect | Trade Correct applies at the execution level and is used to modify an incorrectly reported fill. |
+| order:statusUpdated | Status of the order has changed |
 
 ## Instrument Identification Types
 
@@ -57,8 +50,10 @@ This page contains the documentation of the most important enumerations used in 
 | common | Identifier of securities issued in Luxembourg. The common code is a 9-digit code that replaces the CEDEL (Clearstream) and Euroclear codes. |
 | cta | Identifier of a security assigned by the Consolidated Tape Association. |
 | cusip | Committee on Uniform Securities and Identification Procedures (CUSIP). The standards body that created and maintains the securities classification system in the US. The CUSIP is composed of a 9-character number that uniquely identifies a particular security. Non-US securities have a similar number called the CINS number. |
+| digitalAssetTicker | Ticker of a digital asset, for example a cryptocurrency. |
 | dutch | Identifier for Dutch securities. |
 | isin | International Securities Identification Number (ISIN). A numbering system designed by the United Nation's International Organisation for Standardisation (ISO). The ISIN is composed of a 2-character prefix representing the country of issue, followed by the national security number (if one exists), and a check digit. Each country has a national numbering agency that assigns ISIN numbers for securities in that country. |
+| iso4217 | ISO 4217 currency code, for example CHF. |
 | otherProprietaryIdentification | Proprietary identification of the security assigned by an institution or organisation. |
 | quick | Identifier of a security assigned by the Japanese QUICK identification scheme for financial instruments. |
 | ric | Reuters Identification Code (RIC). A numbering system used within the Reuters system to identify instruments worldwide. The RIC contains an X-character market specific code (can be the CUSIP or EPIC codes) followed by a full stop, then the two-digit ISO country code, for example, IBM in UK is IBM.UK. |
@@ -88,7 +83,7 @@ This page contains the documentation of the most important enumerations used in 
 | fillOrKill | A market or limit-price order that is to be executed in its entirety as soon as it is represented in the Trading Crowd; if not so executed, the order is to be canceled. Not to be confused with Immediate or Cancel. |
 | goodForAuction | An order that is valid for an auction initiated by a trading firm |
 | goodForMonth | An order that is valid until the end of the current month, i.e. from the time of order submission until the end of the last trading day of the current month |
-| goodForTime | Not used - The order remains valid for a specified time period |
+| goodForTime | The order remains active for the number of seconds given in exposureDuration and then expires |
 | goodThroughCrossing | An order that is valid up till and including a crossing phase |
 | goodTillCancel | An order to buy or sell that remains in effect until it is either executed or canceled; sometimes called an "open order" |
 | goodTillCrossing | An order to buy or sell that is canceled prior to the market entering into an auction or crossing phase |
