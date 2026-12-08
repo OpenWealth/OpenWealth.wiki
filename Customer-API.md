@@ -7,20 +7,54 @@ The Customer API is part of the OpenWealth APIs and standardises the exchange of
 
 The current version of the API focuses on natural persons; the structure supports the management of companies, complex structures but use cases have not been worked out in detail.
 
-## Main resources
+## Main entities
 
-The API is organised around six main RESTful resources:
+The API is organised around seven main RESTful resources:
 
-| Resource | Purpose |
+| Entity | Purpose |
 |---|---|
 | `customer` | The overall customer relationship held with the bank. |
 | `person` | A natural (or legal) person involved in one or more customer relationships. |
+| `personToCustomerRelation` | The role a person holds in a customer relationship: their position in the contract with the bank (`contractualRole`, e.g. contracting partner, statutory representative) and/or their beneficial ownership of the assets (`beneficialRole`, e.g. beneficial owner, controlling person). Available under `/customers/{customerId}/person-to-customer-relations` and embedded in the customer's `personToCustomerRelationList`. |
 | `mandate` | A mandate (e.g. discretionary, advisory, execution‑only) held under a customer. |
 | `powerOfAttorney` | A power of attorney granted on a mandate to another person. |
 | `correspondence` | Correspondence configuration (salutation, address, communication channels) for a mandate. |
 | `document` | Documents associated with a customer, mandate or case. Documents of a case are managed via `/cases/{caseId}/documents`; endpoints for documents of other resources will be added in a later step. |
 
 Each resource has its own URL space (e.g. `/customers/{customerId}`, `/customers/{customerId}/mandates/{mandateId}`) and its own JSON schema under `components/schemas/`.
+
+The customer, person, person‑to‑customer relation, mandate, power of attorney and correspondence endpoints are **read‑only** (`GET`). Every change to these resources — creating, modifying or removing them — is made through a case (see *Why a case‑centric workflow* below).
+
+## How persons relate to customers and mandates
+
+A person never holds assets directly; they are linked to a customer relationship, and the customer holds the mandates. The API distinguishes three kinds of links, each with its own place in the model:
+
+| Link | Where it lives | What it expresses |
+|---|---|---|
+| Person → customer | `Customer.personToCustomerRelationList` and `/customers/{customerId}/person-to-customer-relations` (`PersonToCustomerRelation`) | The person's role in the customer relationship itself. |
+| Person → mandate | `Mandate.powerOfAttorneyList` (`PowerOfAttorney`) | Authority voluntarily granted by the account holder to act on a specific mandate. |
+| Person → person | `Person.personToPersonRelationList` (`PersonToPersonRelation`) | Family, legal or business ties between persons (e.g. `isSpouseOf`, `isParentOf`, `isEmployeeOf`). |
+
+### PersonToCustomerRelation
+
+Each entry describes one person's role in the customer relationship along two independent dimensions. At least one of them must be provided; a person can hold both (e.g. a sole account holder is typically `contractingPartner` and `beneficialOwner`).
+
+- **`contractualRole`** — the person's position in the contract with the bank:
+  - `contractingPartner` — holder of the relationship; joint holders each get their own entry.
+  - `statutoryRepresentative` — represents a holder who lacks legal capacity, by law or by decision of an authority (parental authority, guardianship, executorship).
+  - `authorisedSignatory` — represents a holder that is a legal entity, through its governing body or a signatory registered in the commercial register.
+  - `other`.
+- **`beneficialRole`** — beneficial ownership of the assets, as identified under anti‑money‑laundering due diligence: `beneficialOwner`, `controllingPerson`, `settlor`, `trustee`, `protector`, `beneficiary`, `other`. For a `controllingPerson`, `ownershipPercentage` carries the share of capital or votes.
+- **`signatoryRight`** — whether the person signs individually or collectively (`individually`, `inTwos`, `inThrees`, `inFours`, `none`, `other`).
+
+The person is given either by `personId` (an existing person at the bank) or as an embedded `person` object (a new person created with the case); see *Embedding vs. referencing* below.
+
+### Statutory representation vs. power of attorney
+
+The model deliberately separates authority that arises from the law from authority the holder grants:
+
+- **Statutory representation** (parental authority, guardianship, executorship) and the organs of a legal entity are part of the contractual set‑up of the customer relationship. They are expressed as a `PersonToCustomerRelation` with `contractualRole` `statutoryRepresentative` or `authorisedSignatory`, and apply to the whole relationship.
+- **Voluntary authority** is a `PowerOfAttorney` granted on a single mandate. It has a `scope` (`information`, `management`, `general`, `other`), a `signatoryRight`, an optional validity period (`validFrom`, `validUntil`) and flags for whether it survives the holder's incapacity or death. A person holding only a power of attorney has no `PersonToCustomerRelation`.
 
 ## Structured data contract limitations
 
@@ -72,8 +106,8 @@ The pattern is:
 4. The consumer fetches the referenced resources from `uri`. Depending on the type:
    - an **online form** can be rendered directly in the consumer's UI (the bank exposes it as a URL the consumer can embed or redirect to) or completed by the end customer through a link;
    - a **PDF form** can be downloaded, filled in by the end customer, signed and re‑uploaded.
-5. The completed questionnaire is returned to the bank as a document attached to the same case (via `documentList`) and the case is submitted again, or — depending on the workflow — as a follow‑up case referencing the original one.
-6. The bank picks up the completed questionnaire, continues processing the case and, once satisfied, transitions it via `pendingApproval` to `approved` and finally `completed`.
+5. The completed questionnaire is returned to the bank as a document attached to the same case (via `POST /cases/{caseId}/documents`) and the case is submitted again, or — depending on the workflow — as a follow‑up case referencing the original one.
+6. The bank picks up the completed questionnaire, continues processing the case and, once satisfied, moves it from `inReview` to `approved` and finally `completed`.
 
 This pattern preserves the boundary of the structured contract: data that *can* be exchanged structurally goes through the schema, data that *cannot* be exchanged structurally is exchanged as a referenced form whose lifecycle is anchored on the case. The consumer always knows, by inspecting the case, exactly what is still expected of them.
 
@@ -85,7 +119,23 @@ The pattern is:
 
 1. The external party opens a **case** in a classic RESTful fashion (`POST /cases`).
 2. The case carries the **intent** of the operation (`type`, e.g. `addCustomer`, `addMandate`, `modifyObject`, `removeObject`) and the **payload** of the operation in its `content` field.
-3. The case is the meeting point between the two parties: the consumer drafts and submits it, the bank progresses it through its workflow (`draft` → `submitted` → `inProgress` → `pendingApproval` → `approved` → `completed`). The bank can return the case to the consumer with `actionRequired` when further information is needed, or end it with `rejected`; the consumer can withdraw a submitted case, which ends it with `cancelled`.
+3. The case is the meeting point between the two parties: the consumer drafts and submits it, the bank progresses it through its workflow (`draft` → `submitted` → `inReview` → `approved` → `completed`). The bank can return the case to the consumer with `actionRequired` when further information is needed, or end it with `rejected`; the consumer can withdraw the case with `cancel`, which ends it with `cancelled` (while the case is `inReview`, only if the bank accepts).
+
+### Case types
+
+The case `type` determines which schema is expected in `content`:
+
+| `type` | `content` schema | Purpose |
+|---|---|---|
+| `addCustomer` | `Customer` | Onboard a new customer, with its persons embedded in `personToCustomerRelationList`. |
+| `addPerson` | `Person` | Add a new person. |
+| `addPersonToCustomerRelation` | `PersonToCustomerRelation` | Link a new or existing person to an existing customer (e.g. a new joint holder, statutory representative or beneficial owner). |
+| `addMandate` | `Mandate` | Open a new mandate under a new or existing customer. |
+| `addPowerOfAttorney` | `PowerOfAttorney` | Grant a power of attorney on a mandate. |
+| `addCorrespondence` | `Correspondence` | Add a correspondence configuration to a mandate. |
+| `modifyObject` | `ModifyContent` | Change an existing resource (`resourceType`, `resourceId`) with a JSON Patch (RFC 6902). |
+| `removeObject` | `RemoveContent` | Remove an existing resource (`resourceType`, `resourceId`). |
+| `other` | `OtherContent` | Bank‑specific process, named in `typeOverride`. |
 
 ### Case lifecycle
 
@@ -94,25 +144,20 @@ stateDiagram-v2
     direction LR
 
     [*] --> draft : POST /cases
-    draft --> [*] : DELETE
     draft --> submitted : submit
+    draft --> cancelled : cancel
 
-    submitted --> inProgress : bank
+    submitted --> inReview : bank
     submitted --> actionRequired : bank
     submitted --> cancelled : cancel
 
     actionRequired --> submitted : submit
     actionRequired --> cancelled : cancel
 
-    inProgress --> actionRequired : bank
-    inProgress --> pendingApproval : bank
-    inProgress --> rejected : bank
-    inProgress --> cancelled : cancel (bank accepts)
-
-    pendingApproval --> inProgress : bank
-    pendingApproval --> approved : bank
-    pendingApproval --> rejected : bank
-    pendingApproval --> cancelled : cancel (bank accepts)
+    inReview --> actionRequired : bank
+    inReview --> approved : bank
+    inReview --> rejected : bank
+    inReview --> cancelled : cancel (bank accepts)
 
     approved --> completed : bank
 
@@ -121,16 +166,15 @@ stateDiagram-v2
     cancelled --> [*]
 ```
 
-| Status | Update case (`PUT`) | Delete case | Add / change documents | `submit` | `cancel` |
-|---|:-:|:-:|:-:|:-:|:-:|
-| `draft` | ✅ | ✅ | ✅ | ✅ | – |
-| `submitted` | – | – | – | – | ✅ |
-| `actionRequired` | ✅ | – | ✅ | ✅ | ✅ |
-| `inProgress` | – | – | – | – | request |
-| `pendingApproval` | – | – | – | – | request |
-| `approved`, `rejected`, `completed`, `cancelled` | – | – | – | – | – |
+| Status | Update case (`PUT`) | Add / change documents | `submit` | `cancel` |
+|---|:-:|:-:|:-:|:-:|
+| `draft` | ✅ | ✅ | ✅ | ✅ |
+| `submitted` | – | – | – | ✅ |
+| `actionRequired` | ✅ | ✅ | ✅ | ✅ |
+| `inReview` | – | – | – | request |
+| `approved`, `rejected`, `completed`, `cancelled` | – | – | – | – |
 
-The status itself is read‑only and only changes through the bank's workflow or the `submit` and `cancel` actions (`POST /cases/{caseId}/actions/{action}`). A `cancel` in `inProgress` or `pendingApproval` is a request the bank may decline. Operations that are not allowed in the current status are answered with `409 Conflict`.
+The status itself is read‑only and only changes through the bank's workflow or the `submit` and `cancel` actions (`POST /cases/{caseId}/actions/{action}`). Cases cannot be deleted; a case that is no longer needed, including a `draft`, is ended with `cancel`. A `cancel` in `inReview` is a request the bank may decline. Operations that are not allowed in the current status are answered with `409 Conflict`.
 
 This case‑centric approach keeps the API consumer in a familiar RESTful model while still allowing the bank to enforce its compliance workflow behind the scenes.
 
@@ -138,7 +182,7 @@ This case‑centric approach keeps the API consumer in a familiar RESTful model 
 
 Because every lifecycle operation flows through a case, the case is also the natural place to attach supporting evidence. While a case is in `draft` or `actionRequired` state the consumer can:
 
-- Upload one or more **documents** to the case (KYC forms, identification, signed mandate, source‑of‑wealth evidence, etc.) via the case centric `/case/{caseId}/documents` endpoint.
+- Upload one or more **documents** to the case (KYC forms, identification, signed mandate, source‑of‑wealth evidence, etc.) via the case‑centric `/cases/{caseId}/documents` endpoint.
 - Adjust the `content` payload until it is ready.
 - **Submit** the case as an explicit action — moving it from `draft` (or `actionRequired`) to `submitted` and into the bank's workflow.
 
@@ -148,13 +192,13 @@ Documents that are attached to the case become first‑class resources of their 
 
 ## Communicating outputs back to the consumer
 
-A case produces results — typically one or more new or modified resources on the bank's side (a new customer, a new mandate, an updated person, an indexed document). The `Case` schema exposes two arrays for this:
+A case produces results — typically one or more new or modified resources on the bank's side (a new customer, a new mandate, an updated person, an indexed document). The `Case` schema exposes two arrays for this, and the documents of the case are available as a sub‑resource:
 
 - **`outputList`** — populated by the bank as the case progresses. Each entry references a resource that was created or modified by processing the case (`type`, `id`, `uri`), so the consumer can fetch it directly without having to know the URL conventions in advance.
-- **`documentList`** — the documents added to the case by the consumer. Documents provided or generated by the bank are referenced in `outputList`.
-- **`statusReasonList`** — set by the bank to explain the current status, e.g. which values or documents are missing when the case is in `actionRequired`, or why it was `rejected`.
+- **`statusReasonList`** — set by the bank to explain the current status, e.g. which values or documents are missing when the case is in `actionRequired`, or why it was `rejected`. Each entry has a `type` (`missingValue`, `invalidValue`, `notAllowedValue`, `missingDocument`, `other`), a `description` and, where applicable, an `objectPath` (JSON Pointer, RFC 6901) to the affected property in the case.
+- **`/cases/{caseId}/documents`** — the documents added to the case by the consumer. Documents provided or generated by the bank are referenced in `outputList`.
 
-Both fields make the case self‑describing: a consumer that retrieves a completed case knows exactly which resources were affected and where to fetch them.
+Together these fields make the case self‑describing: a consumer that retrieves a completed case knows exactly which resources were affected and where to fetch them.
 
 ## Embedding vs. referencing
 
@@ -168,7 +212,8 @@ For example, `PersonToCustomerRelation` exposes both a `personId` field and a `p
 ## Summary
 
 - The API is **case‑driven**: every lifecycle operation is opened as a case, progressed through a defined workflow, and completed with a structured set of outputs.
-- The main resources — **customer, person, mandate, powerOfAttorney, correspondence, document** — describe *what* is being managed; the **case** describes *how* and *when* changes are made.
+- The main resources — **customer, person, personToCustomerRelation, mandate, powerOfAttorney, correspondence, document** — describe *what* is being managed; the **case** describes *how* and *when* changes are made.
+- Persons are linked to a customer through **personToCustomerRelation** (contractual and/or beneficial role, including statutory representation) and to a mandate through a **powerOfAttorney** (voluntary authority).
 - Documents can be attached to the case before submission (and when the bank requests more information), allowing the consumer to ship the operation and its supporting evidence together.
 - The `outputList` gives the consumer a complete picture of what the bank produced from a case.
 - The schemas accept references either as embedded objects or as object ids, giving callers flexibility between full payloads and lightweight references.
